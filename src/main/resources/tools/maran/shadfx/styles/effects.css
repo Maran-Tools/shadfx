@@ -1,0 +1,4 @@
+/* Shadow of the card: shadow-sm of Tailwind */
+.card {
+    -fx-effect: dropshadow(gaussian, #0000001a, 3, 0, 0, 1);
+}

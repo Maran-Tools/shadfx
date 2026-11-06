@@ -1,0 +1,22 @@
+{
+  "reflection": [
+    { "type": "sun.net.www.protocol.data.Handler" }
+  ],
+  "resources": [
+    { "glob": "META-INF/services/java.net.spi.URLStreamHandlerProvider" },
+    { "glob": "tools/maran/shadfx/corners/rounded.bss" },
+    { "glob": "tools/maran/shadfx/corners/rounded.css" },
+    { "glob": "tools/maran/shadfx/corners/sharp.bss" },
+    { "glob": "tools/maran/shadfx/corners/sharp.css" },
+    { "glob": "tools/maran/shadfx/effects.bss" },
+    { "glob": "tools/maran/shadfx/effects.css" },
+    { "glob": "tools/maran/shadfx/styles/effects.bss" },
+    { "glob": "tools/maran/shadfx/styles/effects.css" },
+    { "glob": "tools/maran/shadfx/styles/rounded.bss" },
+    { "glob": "tools/maran/shadfx/styles/rounded.css" },
+    { "glob": "tools/maran/shadfx/styles/styles.bss" },
+    { "glob": "tools/maran/shadfx/styles/styles.css" },
+    { "glob": "tools/maran/shadfx/theme.bss" },
+    { "glob": "tools/maran/shadfx/theme.css" }
+  ]
+}

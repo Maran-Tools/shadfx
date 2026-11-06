@@ -1,0 +1,42 @@
+/* Controls and popups */
+.button,
+.toggle-button,
+.menu-button,
+.split-menu-button > .label,
+.split-menu-button > .arrow-button,
+.text-input,
+.combo-box,
+.choice-box,
+.choice-box > .context-menu,
+.color-picker,
+.date-picker,
+.spinner,
+.color-palette,
+.tooltip,
+.custom-color-dialog .controls-pane .customcolor-controls-background,
+.check-box > .box,
+.titled-pane > .title,
+.tab-pane > .tab-header-area > .headers-region > .tab,
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button {
+    -fx-background-radius: 0;
+}
+
+/* Parts of the controls */
+.date-picker > .arrow-button,
+.color-picker.split-button > .color-picker-label,
+.color-picker.split-button > .arrow-button,
+.combo-box:editable > .arrow-button,
+.spinner > .increment-arrow-button,
+.spinner > .decrement-arrow-button,
+.scroll-bar .thumb,
+.slider > .track,
+.slider > .thumb,
+.progress-bar > .track,
+.progress-bar > .bar,
+.chart-legend-item-symbol.chart-line-symbol,
+.chart-legend-item-symbol.chart-area-symbol,
+.chart-legend-item-symbol.chart-bar,
+.chart-legend-item-symbol.chart-bubble,
+.chart-legend-item-symbol.chart-pie {
+    -fx-background-radius: 0;
+}

@@ -1,0 +1,556 @@
+/* Primary, filled like the default button */
+.button.primary,
+.menu-button.primary,
+.split-menu-button.primary > .label,
+.split-menu-button.primary > .arrow-button {
+    -fx-color: -primary;
+    -fx-text-base-color: -primary-foreground;
+}
+
+.button.primary:hover,
+.menu-button.primary:hover,
+.split-menu-button.primary > .label:hover,
+.split-menu-button.primary > .arrow-button:hover {
+    -fx-color: -primary-hover;
+}
+
+.button.primary:armed,
+.menu-button.primary:armed,
+.menu-button.primary:showing,
+.split-menu-button.primary:armed > .label,
+.split-menu-button.primary > .arrow-button:pressed,
+.split-menu-button.primary:showing > .arrow-button {
+    -fx-color: -primary-armed;
+}
+
+/* Secondary */
+.button.secondary,
+.menu-button.secondary,
+.split-menu-button.secondary > .label,
+.split-menu-button.secondary > .arrow-button {
+    -fx-color: -muted;
+    -fx-text-base-color: -foreground;
+}
+
+.button.secondary:hover,
+.menu-button.secondary:hover,
+.split-menu-button.secondary > .label:hover,
+.split-menu-button.secondary > .arrow-button:hover {
+    -fx-color: -muted-hover;
+}
+
+.button.secondary:armed,
+.menu-button.secondary:armed,
+.menu-button.secondary:showing,
+.split-menu-button.secondary:armed > .label,
+.split-menu-button.secondary > .arrow-button:pressed,
+.split-menu-button.secondary:showing > .arrow-button {
+    -fx-color: -muted-armed;
+}
+
+/* Outline, the default, also for the default button */
+.button.outline {
+    -fx-color: -outline-fill;
+    -fx-text-base-color: -foreground;
+    -fx-border-color: -outline;
+}
+
+.button.outline:hover {
+    -fx-color: -outline-hover;
+}
+
+.button.outline:armed {
+    -fx-color: -outline-armed;
+}
+
+.button.outline:focus-visible {
+    -fx-border-color: -outline, -ring;
+}
+
+/* Ghost */
+.button.ghost,
+.menu-button.ghost,
+.split-menu-button.ghost > .label,
+.split-menu-button.ghost > .arrow-button {
+    -fx-color: transparent;
+    -fx-text-base-color: -foreground;
+}
+
+.button.ghost:hover,
+.menu-button.ghost:hover,
+.split-menu-button.ghost > .label:hover,
+.split-menu-button.ghost > .arrow-button:hover {
+    -fx-color: -muted-hover;
+}
+
+.button.ghost:armed,
+.menu-button.ghost:armed,
+.menu-button.ghost:showing,
+.split-menu-button.ghost:armed > .label,
+.split-menu-button.ghost > .arrow-button:pressed,
+.split-menu-button.ghost:showing > .arrow-button {
+    -fx-color: -muted-armed;
+}
+
+/* Transparent until selected */
+.toggle-button.ghost {
+    -outline-fill: transparent;
+    -outline: transparent;
+    -outline-hover: -muted-hover;
+    -outline-armed: -muted-armed;
+}
+
+/* Destructive */
+.button.destructive,
+.menu-button.destructive,
+.split-menu-button.destructive > .label,
+.split-menu-button.destructive > .arrow-button {
+    -fx-color: -destructive;
+    -fx-text-base-color: -destructive-foreground;
+}
+
+.button.destructive:hover,
+.menu-button.destructive:hover,
+.split-menu-button.destructive > .label:hover,
+.split-menu-button.destructive > .arrow-button:hover {
+    -fx-color: -destructive-hover;
+}
+
+.button.destructive:armed,
+.menu-button.destructive:armed,
+.menu-button.destructive:showing,
+.split-menu-button.destructive:armed > .label,
+.split-menu-button.destructive > .arrow-button:pressed,
+.split-menu-button.destructive:showing > .arrow-button {
+    -fx-color: -destructive-armed;
+}
+
+/* The filled variants have the border in their fill, the arrow button of a split menu button a gap */
+.button.primary,
+.button.secondary,
+.button.ghost,
+.button.destructive,
+.menu-button.primary,
+.menu-button.secondary,
+.menu-button.ghost,
+.menu-button.destructive,
+.split-menu-button.primary > .label,
+.split-menu-button.secondary > .label,
+.split-menu-button.ghost > .label,
+.split-menu-button.destructive > .label {
+    -fx-border-color: -fx-color;
+}
+
+.button.primary:focus-visible,
+.button.secondary:focus-visible,
+.button.ghost:focus-visible,
+.button.destructive:focus-visible,
+.menu-button.primary:focus-visible,
+.menu-button.secondary:focus-visible,
+.menu-button.ghost:focus-visible,
+.menu-button.destructive:focus-visible {
+    -fx-border-color: -fx-color, -ring;
+}
+
+.split-menu-button.primary > .arrow-button,
+.split-menu-button.secondary > .arrow-button,
+.split-menu-button.ghost > .arrow-button,
+.split-menu-button.destructive > .arrow-button {
+    -fx-background-insets: 0 0 0 1px;
+    -fx-border-color: transparent;
+}
+
+/* Button group, the buttons share the border between them */
+.button-group {
+    -fx-spacing: -1px;
+}
+
+/* The border of a selected toggle button or a filled button over the ones beside it, behind a focus ring */
+.button-group > :selected,
+.button-group > :default,
+.button-group > .primary,
+.button-group > .secondary,
+.button-group > .destructive {
+    -fx-view-order: -0.5;
+}
+
+.button-group > :selected:focus-visible,
+.button-group > :default:focus-visible,
+.button-group > .primary:focus-visible,
+.button-group > .secondary:focus-visible,
+.button-group > .destructive:focus-visible {
+    -fx-view-order: -1;
+}
+
+/* Card */
+.card {
+    -fx-background: -card;
+    -fx-text-background-color: -foreground;
+    -link: -primary-text;
+    -link-hover: -muted-hover;
+    -link-armed: -muted-armed;
+    -input-border: -input;
+    -primary-border: -primary-edge;
+    -fx-background-color: -fx-background;
+    -fx-border-color: -border;
+}
+
+/*
+ * Lines between the rows of a list or tree view and the columns of a table or tree table view
+ * - Weaker than the selection and the focus, so they keep their bar and ring
+ * - The line between the columns follows the outline of a selected cell and the ring
+ * - Without the type class of the view, so the selection and the focus outrank the line between the rows
+ */
+.bordered > .virtual-flow > .clipped-container > .sheet > .list-cell,
+.bordered > .virtual-flow > .clipped-container > .sheet > .tree-cell {
+    -fx-background-color: -border, -fx-background;
+    -fx-background-insets: 0, 0 0 1px 0;
+}
+
+.list-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:focused,
+.tree-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:focused {
+    -fx-background-color: -border, -ring, -fx-background;
+    -fx-background-insets: 0, 0 0 1px 0, 2px 2px 3px 2px;
+}
+
+.list-view.bordered > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view.bordered > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected {
+    -fx-background-color: -border, -fx-selection-bar-non-focused;
+    -fx-background-insets: 0, 0 0 1px 0;
+}
+
+.list-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected {
+    -fx-background-color: -border, -primary-edge, -fx-background;
+    -fx-background-insets: 0, 0 0 1px 0, 0 0 1px 3px;
+}
+
+/*
+ * The column line ends above the line of the row, which continues through a selected row
+ * - The bottom inset takes the place of the transparent bottom border, so the cell keeps its size
+ */
+.table-view.bordered .table-cell,
+.tree-table-view.bordered .tree-table-cell {
+    -fx-table-cell-border-color: -border;
+    -fx-border-width: 1px 1px 0 1px;
+    -fx-border-insets: 0 0 1px 0;
+}
+
+.table-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:focused,
+.tree-table-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:focused,
+.table-view.bordered:focused:row-selection > .virtual-flow > .clipped-container > .sheet > .table-row-cell:focused > .table-cell,
+.tree-table-view.bordered:focused:row-selection > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:focused > .tree-table-cell {
+    -fx-table-cell-border-color: -ring;
+}
+
+.table-view.bordered:row-selection:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected > .table-cell,
+.tree-table-view.bordered:row-selection:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected > .tree-table-cell {
+    -fx-table-cell-border-color: -border;
+}
+
+.table-view.bordered .table-row-cell:filled > .table-cell:selected,
+.tree-table-view.bordered .tree-table-row-cell:filled > .tree-table-cell:selected {
+    -fx-table-cell-border-color: -input-border;
+}
+
+.table-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected,
+.tree-table-view.bordered:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:selected {
+    -fx-table-cell-border-color: -primary-edge;
+}
+
+/*
+ * Every second row in the alternate background of Modena, which the selection overrides.
+ * On the sheet, as a popup takes the looked-up colors of its owner
+ */
+.striped > .virtual-flow > .clipped-container > .sheet {
+    -fx-control-inner-background-alt: -stripe;
+}
+
+/* Modena has no alternate background for the rows of a tree */
+.striped .tree-cell:odd,
+.striped .tree-table-row-cell:odd {
+    -fx-background: -fx-control-inner-background-alt;
+}
+
+.striped .list-cell:empty,
+.striped .tree-cell:empty,
+.striped .table-row-cell:empty,
+.striped .tree-table-row-cell:empty {
+    -fx-background: -fx-control-inner-background;
+}
+
+/* The filled variants are framed on the primary of a focused selected cell */
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .button.primary,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .button.primary,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .button.primary,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .button.primary,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .button.primary,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .button.primary,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .menu-button.primary,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .menu-button.primary,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .menu-button.primary,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .menu-button.primary,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .menu-button.primary,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .menu-button.primary,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .split-menu-button.primary > .label,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .split-menu-button.primary > .label,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .split-menu-button.primary > .label,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .split-menu-button.primary > .label,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .split-menu-button.primary > .label,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .split-menu-button.primary > .label,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .split-menu-button.primary > .arrow-button,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .split-menu-button.primary > .arrow-button,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .split-menu-button.primary > .arrow-button,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .split-menu-button.primary > .arrow-button,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .split-menu-button.primary > .arrow-button,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .split-menu-button.primary > .arrow-button,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .button.destructive,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .button.destructive,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .button.destructive,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .button.destructive,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .button.destructive,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .button.destructive,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .menu-button.destructive,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .menu-button.destructive,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .menu-button.destructive,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .menu-button.destructive,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .menu-button.destructive,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .menu-button.destructive,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .split-menu-button.destructive > .label,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .split-menu-button.destructive > .label,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .split-menu-button.destructive > .label,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .split-menu-button.destructive > .label,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .split-menu-button.destructive > .label,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .split-menu-button.destructive > .label,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .split-menu-button.destructive > .arrow-button,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .split-menu-button.destructive > .arrow-button,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .split-menu-button.destructive > .arrow-button,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .split-menu-button.destructive > .arrow-button,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .split-menu-button.destructive > .arrow-button,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .split-menu-button.destructive > .arrow-button {
+    -fx-border-color: -primary-foreground;
+}
+
+/* Pressed, not the fill of the cell */
+.list-cell:filled:selected .ghost,
+.tree-cell:filled:selected .ghost,
+.table-row-cell:filled:selected .ghost,
+.tree-table-row-cell:filled:selected .ghost,
+.table-cell:selected .ghost,
+.tree-table-cell:selected .ghost {
+    -muted-armed: -muted;
+}
+
+/* A ghost button takes the states of a primary button there */
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .button.ghost,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .button.ghost,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .button.ghost,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .button.ghost,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .button.ghost,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .button.ghost,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .menu-button.ghost,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .menu-button.ghost,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .menu-button.ghost,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .menu-button.ghost,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .menu-button.ghost,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .menu-button.ghost,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .split-menu-button.ghost > .label,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .split-menu-button.ghost > .label,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .split-menu-button.ghost > .label,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .split-menu-button.ghost > .label,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .split-menu-button.ghost > .label,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .split-menu-button.ghost > .label,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .split-menu-button.ghost > .arrow-button,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .split-menu-button.ghost > .arrow-button,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .split-menu-button.ghost > .arrow-button,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .split-menu-button.ghost > .arrow-button,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .split-menu-button.ghost > .arrow-button,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .split-menu-button.ghost > .arrow-button,
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .toggle-button.ghost,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .toggle-button.ghost,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .toggle-button.ghost,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .toggle-button.ghost,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .toggle-button.ghost,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .toggle-button.ghost {
+    -fx-text-base-color: -fx-selection-bar-text;
+    -muted-hover: -selection-hover;
+    -muted-armed: -primary-armed;
+    -text-primary: -fx-selection-bar-text;
+    -text-muted: -fx-selection-bar-text;
+    -text-destructive: -fx-selection-bar-text;
+}
+
+/*
+ * Color classes
+ * - On a fill, e.g. a focused selected cell or a default button, they take its text color
+ * - Controls with their own neutral fill and popups take them again
+ */
+.primary {
+    -color-class: -text-primary;
+}
+
+.muted {
+    -color-class: -text-muted;
+}
+
+.destructive {
+    -color-class: -text-destructive;
+}
+
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:selected,
+.combo-box-popup .list-cell:selected {
+    -text-primary: -fx-selection-bar-text;
+    -text-muted: -fx-selection-bar-text;
+    -text-destructive: -fx-selection-bar-text;
+}
+
+.button:default,
+.button.primary,
+.button.destructive,
+.toggle-button:selected,
+.menu-button.primary,
+.menu-button.destructive,
+.split-menu-button.primary > .label,
+.split-menu-button.destructive > .label {
+    -text-primary: -fx-text-base-color;
+    -text-muted: -fx-text-base-color;
+    -text-destructive: -fx-text-base-color;
+}
+
+.menu-item:focused {
+    -text-primary: -fx-focused-text-base-color;
+    -text-muted: -fx-focused-text-base-color;
+    -text-destructive: -fx-focused-text-base-color;
+}
+
+.menu-bar > .container > .menu-button:hover,
+.menu-bar > .container > .menu-button:focused,
+.menu-bar > .container > .menu-button:showing,
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:selected,
+.date-picker-popup > * > .selected {
+    -text-primary: -primary-foreground;
+    -text-muted: -primary-foreground;
+    -text-destructive: -primary-foreground;
+}
+
+.root,
+.button,
+.toggle-button,
+.menu-button,
+.split-menu-button,
+.combo-box-base,
+.card,
+.button.outline,
+.button.secondary,
+.button.ghost,
+.context-menu,
+.combo-box-popup,
+.date-picker-popup,
+.color-palette,
+.custom-menu-item:focused,
+.choice-box > .context-menu > .context-menu .menu-item:focused {
+    -text-primary: -primary-text;
+    -text-muted: -muted-foreground;
+    -text-destructive: -destructive-text;
+}
+
+/* Inverted */
+.tooltip {
+    -text-primary: -background;
+    -text-muted: -background;
+    -text-destructive: -background;
+}
+
+.button.primary .progress-indicator:indeterminate,
+.menu-button.primary .progress-indicator:indeterminate,
+.split-menu-button.primary > .label .progress-indicator:indeterminate,
+.button.destructive .progress-indicator:indeterminate,
+.menu-button.destructive .progress-indicator:indeterminate,
+.split-menu-button.destructive > .label .progress-indicator:indeterminate {
+    -fx-accent: -fx-text-background-color;
+    -primary-border: -fx-text-background-color;
+}
+
+.primary,
+.muted,
+.destructive {
+    -fx-text-fill: -color-class;
+    -fx-fill: -color-class;
+    -fx-color: -color-class;
+}
+
+.label.primary,
+.label.muted,
+.label.destructive {
+    -fx-text-background-color: -color-class;
+}
+
+/* Controls keep their fill and text, the button variants set their own */
+.button,
+.menu-button,
+.toggle-button,
+.text-input,
+.combo-box,
+.choice-box,
+.color-picker {
+    -fx-color: -outline-fill;
+}
+
+.button,
+.toggle-button {
+    -fx-text-fill: -fx-text-base-color;
+}
+
+.text-input {
+    -fx-text-fill: -fx-text-inner-color;
+}
+
+/* Headings and fonts */
+.h1 {
+    -fx-font-size: 2.25em;
+}
+
+.h2 {
+    -fx-font-size: 1.875em;
+}
+
+.h3 {
+    -fx-font-size: 1.5em;
+}
+
+.h4 {
+    -fx-font-size: 1.25em;
+}
+
+.h5 {
+    -fx-font-size: 1.125em;
+}
+
+.h6 {
+    -fx-font-size: 1em;
+}
+
+.small {
+    -fx-font-size: 0.875em;
+}
+
+.bold {
+    -fx-font-weight: bold;
+}
+
+.italic {
+    -fx-font-style: italic;
+}
+
+.underline {
+    -fx-underline: true;
+}
+
+.monospace {
+    -fx-font-family: monospace;
+}

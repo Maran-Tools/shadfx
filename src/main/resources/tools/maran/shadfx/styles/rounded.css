@@ -1,0 +1,72 @@
+/* Rounded corners of the style classes, after them */
+
+.card {
+    -fx-background-radius: 1.166667em;
+    -fx-border-radius: 1.166667em;
+}
+
+/* Button group */
+.button-group > * {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.button-group > :first-child {
+    -fx-background-radius: 0.666667em 0 0 0.666667em;
+    -fx-border-radius: 0.666667em 0 0 0.666667em;
+}
+
+.button-group > :last-child {
+    -fx-background-radius: 0 0.666667em 0.666667em 0;
+    -fx-border-radius: 0 0.666667em 0.666667em 0;
+}
+
+.button-group > :only-child {
+    -fx-background-radius: 0.666667em;
+    -fx-border-radius: 0.666667em;
+}
+
+.button-group > :focus-visible {
+    -fx-border-radius: 0, 0;
+}
+
+.button-group > :first-child:focus-visible {
+    -fx-border-radius: 0.666667em 0 0 0.666667em, 0.916667em 0 0 0.916667em;
+}
+
+.button-group > :last-child:focus-visible {
+    -fx-border-radius: 0 0.666667em 0.666667em 0, 0 0.916667em 0.916667em 0;
+}
+
+.button-group > :only-child:focus-visible {
+    -fx-border-radius: 0.666667em, 0.916667em;
+}
+
+/* A split menu button is rounded by its label and arrow button, its focus ring by itself */
+.button-group > .split-menu-button > .label,
+.button-group > .split-menu-button > .arrow-button {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.button-group > .split-menu-button:first-child > .label {
+    -fx-background-radius: 0.666667em 0 0 0.666667em;
+    -fx-border-radius: 0.666667em 0 0 0.666667em;
+}
+
+.button-group > .split-menu-button:last-child > .arrow-button {
+    -fx-background-radius: 0 0.666667em 0.666667em 0;
+    -fx-border-radius: 0 0.666667em 0.666667em 0;
+}
+
+.button-group > .split-menu-button:first-child:focus-visible {
+    -fx-border-radius: 0.916667em 0 0 0.916667em;
+}
+
+.button-group > .split-menu-button:last-child:focus-visible {
+    -fx-border-radius: 0 0.916667em 0.916667em 0;
+}
+
+.button-group > .split-menu-button:only-child:focus-visible {
+    -fx-border-radius: 0.916667em;
+}

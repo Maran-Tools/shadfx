@@ -1,0 +1,11 @@
+/*
+ * Frames invalid cells in the destructive color, with a gap to the selection
+ * - A background, as a wider border would make the row taller
+ * - The whole path, so it wins over the selection and the ring of the theme
+ */
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled > .table-cell:invalid,
+.tree-table-view > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled > .tree-table-cell:invalid {
+    -fx-background-color: -destructive-text, -background, -fx-background;
+    -fx-background-insets: 0, 2px, 3px;
+    -fx-border-color: transparent;
+}

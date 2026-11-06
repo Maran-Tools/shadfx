@@ -1,0 +1,9 @@
+/* Frames the editing cell in Tailwind emerald-600, the whole path wins over the selection of the theme */
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled > .table-cell:editing,
+.tree-table-view > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled > .tree-table-cell:editing {
+    -fx-text-background-color: -fx-text-inner-color;
+    -fx-background: -fx-control-inner-background;
+    -fx-background-color: #009966, -fx-background, #0099661f;
+    -fx-background-insets: 0, 2px, 2px;
+    -fx-border-color: transparent;
+}

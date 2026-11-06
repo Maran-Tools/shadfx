@@ -1,0 +1,9 @@
+/* The theme colors that the stylesheets of the sampler use, the destructive one Tailwind red-600 */
+.root {
+    -destructive-text: #e7000b;
+    -background: -fx-background;
+    -input: -fx-box-border;
+    -input-border: -fx-outer-border;
+    -primary-border: -fx-outer-border;
+    -muted: -fx-background;
+}

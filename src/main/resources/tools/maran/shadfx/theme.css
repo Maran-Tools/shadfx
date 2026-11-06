@@ -1,0 +1,2075 @@
+/* Root, the colors are set by the palette */
+.root {
+    -chart: -chart-1;
+    -chart-trans: CHART_COLOR_1_TRANS_70;
+    -fx-background: -background;
+    -fx-control-inner-background: -background;
+    -fx-box-border: -border;
+    -fx-focused-text-base-color: -primary-foreground;
+    -fx-selection-bar-text: -primary-foreground;
+    -fx-accent: -primary;
+    -fx-selection-bar: -primary;
+    -fx-text-base-color: -foreground;
+    -fx-text-background-color: -foreground;
+    -fx-base: -background;
+    -fx-color: -fx-base;
+    -fx-control-inner-background-alt: -fx-control-inner-background;
+    -fx-text-inner-color: -foreground;
+    -fx-mark-color: -fx-text-base-color;
+    -fx-focused-mark-color: -fx-focused-text-base-color;
+    -fx-focus-color: -ring;
+    -fx-inner-border: -fx-color;
+    -fx-body-color: -fx-color;
+    -fx-text-box-border: -input;
+    CHART_COLOR_1: -chart-1;
+    CHART_COLOR_2: -chart-2;
+    CHART_COLOR_3: -chart-3;
+    CHART_COLOR_4: -chart-4;
+    CHART_COLOR_5: -chart-5;
+    CHART_COLOR_6: -chart-6;
+    CHART_COLOR_7: -chart-7;
+    CHART_COLOR_8: -chart-8;
+
+    /* Only for libraries and the parts the theme does not style */
+    -fx-mid-text-color: -foreground;
+    -fx-faint-focus-color: transparent;
+    -fx-cell-focus-inner-border: -ring;
+    -fx-default-button: -primary;
+    -fx-selection-bar-non-focused: -muted-armed;
+    -fx-cell-hover-color: -muted-hover;
+    -fx-hover-base: -outline-hover;
+    -fx-pressed-base: -outline-armed;
+    -fx-outer-border: -outline;
+    -fx-inner-border-horizontal: -fx-color;
+    -fx-inner-border-bottomup: -fx-color;
+    -fx-body-color-bottomup: -fx-color;
+    -fx-body-color-to-right: -fx-color;
+    -fx-shadow-highlight-color: transparent;
+    -fx-mark-highlight-color: transparent;
+    -fx-table-cell-border-color: -border;
+    -fx-page-bullet-border: -input;
+    -fx-page-indicator-hover-border: -primary-hover;
+}
+
+/*
+ * Link, input border and primary edge per surface
+ * - On a selected cell without focus, those with the contrast to its fill
+ * - On the primary of a focused selected cell, the text and states of a primary button and the primary foreground
+ * - Popups and controls with their own fill take the default colors again
+ */
+.root,
+.combo-box-base,
+.context-menu,
+.combo-box-popup,
+.date-picker-popup,
+.color-palette {
+    -link: -primary-text;
+    -link-hover: -muted-hover;
+    -link-armed: -muted-armed;
+    -input-border: -input;
+    -primary-border: -primary-edge;
+}
+
+.list-cell:filled:selected,
+.tree-cell:filled:selected,
+.table-row-cell:filled:selected,
+.tree-table-row-cell:filled:selected,
+.table-cell:selected,
+.tree-table-cell:selected {
+    -link-armed: -muted;
+    -input-border: -muted-foreground;
+    -primary-border: -primary-text;
+    -ring: -muted-foreground;
+}
+
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:selected,
+.combo-box-popup .list-cell:selected {
+    -link: -fx-selection-bar-text;
+    -selection-hover: -primary-hover;
+    -link-hover: -selection-hover;
+    -link-armed: -primary-armed;
+    -input-border: -primary-foreground;
+    -primary-border: -primary-foreground;
+}
+
+/*
+ * Context menu
+ * - Padded, so the fill of a focused item does not touch the border
+ */
+.context-menu {
+    -fx-color: -background;
+    -fx-text-base-color: -foreground;
+    -fx-text-background-color: -foreground;
+    -fx-background: -background;
+    -fx-background-color: -fx-background;
+    -fx-padding: 0.25em;
+}
+
+.menu-item:focused {
+    -fx-text-base-color: -fx-focused-text-base-color;
+    -fx-text-background-color: -fx-focused-text-base-color;
+    -fx-background-color: -primary-edge, -fx-background;
+    -fx-background-insets: 0, 1px;
+}
+
+.menu-item > .accelerator-text {
+    -fx-text-fill: -muted-foreground;
+}
+
+.menu-item:focused > .accelerator-text {
+    -fx-text-fill: -fx-focused-text-base-color;
+}
+
+.choice-box > .context-menu > .context-menu .menu-item:focused {
+    -fx-focused-text-base-color: -foreground;
+    -fx-background-color: -muted-hover;
+}
+
+/* Not filled, as a hover focuses it as well, e.g. a form in a menu (FINDINGS) */
+.custom-menu-item:focused {
+    -fx-focused-text-base-color: -foreground;
+    -fx-background-color: null;
+}
+
+.context-menu > .scroll-arrow:hover {
+    -fx-background: -muted-hover;
+}
+
+.menu-up-arrow,
+.menu-down-arrow {
+    -fx-background-color: -foreground;
+    -fx-effect: null;
+}
+
+/* Button, the text color is set with the fill, the root only sets the one of the neutral fills */
+.button,
+.toggle-button,
+.menu-button,
+.split-menu-button > .label,
+.split-menu-button > .arrow-button {
+    -fx-color: -outline-fill;
+    -fx-text-base-color: -foreground;
+    -fx-background: -fx-color;
+    -fx-background-color: -fx-color;
+    -fx-text-background-color: -fx-text-base-color;
+    -fx-background-insets: 0;
+}
+
+.button:hover,
+.toggle-button:hover,
+.menu-button:hover,
+.split-menu-button > .label:hover,
+.split-menu-button > .arrow-button:hover {
+    -fx-color: -outline-hover;
+}
+
+.button:armed,
+.toggle-button:armed,
+.menu-button:armed,
+.menu-button:showing,
+.split-menu-button:armed > .label,
+.split-menu-button > .arrow-button:pressed,
+.split-menu-button:showing > .arrow-button {
+    -fx-color: -outline-armed;
+}
+
+.button:default {
+    -fx-color: -primary;
+    -fx-text-base-color: -primary-foreground;
+}
+
+.button:default:hover {
+    -fx-color: -primary-hover;
+}
+
+.button:default:armed {
+    -fx-color: -primary-armed;
+}
+
+/* Toggle button */
+.toggle-button:selected {
+    -fx-color: -primary;
+    -fx-text-base-color: -primary-foreground;
+}
+
+.toggle-button:selected:hover {
+    -fx-color: -primary-hover;
+}
+
+.toggle-button:selected:armed {
+    -fx-color: -primary-armed;
+}
+
+/* Menu button */
+.menu-button > .arrow-button > .arrow,
+.split-menu-button > .arrow-button > .arrow {
+    -fx-background-color: -fx-text-base-color;
+    -fx-background-insets: 0;
+}
+
+.menu-button:showing > .label:show-mnemonics > .mnemonic-underline,
+.menu-button:hover > .label:show-mnemonics > .mnemonic-underline,
+.menu-button:focused > .label:show-mnemonics > .mnemonic-underline {
+    -fx-stroke: -fx-text-fill;
+}
+
+/* Menu bar */
+.menu-bar {
+    -fx-background-color: -background;
+}
+
+.menu-bar > .container > .menu-button:hover,
+.menu-bar > .container > .menu-button:focused,
+.menu-bar > .container > .menu-button:showing {
+    -fx-text-background-color: -primary-foreground;
+    -fx-background-color: -primary-edge, -primary;
+    -fx-background-insets: 0, 1px;
+}
+
+/* Tool bar */
+.tool-bar {
+    -fx-background-color: -background;
+}
+
+.tool-bar-overflow-button:hover {
+    -fx-background-color: -muted-hover;
+}
+
+.tool-bar-overflow-button:pressed {
+    -fx-background-color: -muted-armed;
+}
+
+.tool-bar-overflow-button > .arrow {
+    -fx-background-color: -muted-foreground;
+    -fx-background-insets: 0;
+}
+
+/* Text input */
+.text-input {
+    -fx-color: -outline-fill;
+    -fx-background: -fx-color;
+    -fx-background-color: -fx-color;
+    -fx-background-insets: 0;
+    -fx-prompt-text-fill: -muted-foreground;
+    -fx-highlight-fill: -muted;
+}
+
+.text-input:focused {
+    -fx-highlight-fill: -fx-selection-bar;
+    -fx-highlight-text-fill: -fx-selection-bar-text;
+}
+
+/*
+ * Text area, the text starts where the one of a text field does
+ * - Without the room a scroll pane leaves for its frame
+ * - With the padding of a text field
+ */
+.text-area > .scroll-pane {
+    -fx-padding: 0;
+}
+
+.text-area .content {
+    -fx-padding: 0.333333em 0.583333em;
+}
+
+/* Combo box, choice box and color picker */
+.combo-box,
+.choice-box,
+.color-picker {
+    -fx-color: -outline-fill;
+    -fx-text-base-color: -foreground;
+    -fx-text-background-color: -fx-text-base-color;
+    -fx-background-color: -fx-color;
+    -fx-background-insets: 0;
+}
+
+.combo-box:hover,
+.choice-box:hover,
+.color-picker:hover {
+    -fx-color: -outline-hover;
+}
+
+.combo-box:armed,
+.color-picker:armed,
+.combo-box:showing,
+.choice-box:showing,
+.color-picker:showing {
+    -fx-color: -outline-armed;
+}
+
+.choice-box > .label {
+    -fx-text-fill: -fx-text-base-color;
+}
+
+.combo-box > .arrow-button > .arrow,
+.choice-box > .open-button > .arrow,
+.color-picker > .arrow-button > .arrow {
+    -fx-background-color: -muted-foreground;
+    -fx-background-insets: 0;
+}
+
+/* Split color picker: the label and the arrow button have their own states, like a split menu button */
+.color-picker.split-button:hover,
+.color-picker.split-button:armed,
+.color-picker.split-button:showing {
+    -fx-color: -outline-fill;
+}
+
+.color-picker.split-button > .color-picker-label:hover,
+.color-picker.split-button > .arrow-button:hover {
+    -fx-background-color: -outline-hover;
+}
+
+.color-picker.split-button > .color-picker-label:pressed,
+.color-picker.split-button > .arrow-button:pressed,
+.color-picker.split-button:showing > .arrow-button {
+    -fx-background-color: -outline-armed;
+}
+
+.color-picker.split-button > .arrow-button {
+    -fx-background-insets: 0;
+    -fx-border-color: -outline;
+    -fx-border-width: 0 0 0 1px;
+}
+
+.color-picker > .color-picker-label > .picker-color > .picker-color-rect,
+.color-palette .color-square > .color-rect {
+    -fx-stroke: -input;
+}
+
+/* The empty custom colors, which are white */
+.color-palette .color-square:disabled > .color-rect {
+    -fx-fill: null;
+}
+
+.custom-color-dialog .color-rect-pane .color-rect-border,
+.custom-color-dialog > .color-rect-pane > .color-bar,
+.custom-color-dialog .controls-pane .current-new-color-grid #current-new-color-border {
+    -fx-border-color: -input;
+}
+
+.combo-box-popup > .list-view,
+.color-palette {
+    -fx-background-color: -background;
+}
+
+.combo-box-popup > .list-view {
+    -fx-padding: 0.25em;
+}
+
+.combo-box-popup > .list-view > .placeholder > .label {
+    -fx-text-fill: -muted-foreground;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover {
+    -fx-background: -muted-hover;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background: -fx-selection-bar;
+    -fx-text-background-color: -fx-selection-bar-text;
+    -fx-background-color: -primary-edge, -fx-background;
+    -fx-background-insets: 0, 1px;
+}
+
+/* Spinner, date picker and editable combo box */
+.spinner,
+.date-picker {
+    -fx-background-color: -outline-fill;
+    -fx-background-insets: 0;
+}
+
+.spinner > .increment-arrow-button,
+.spinner > .decrement-arrow-button,
+.date-picker > .arrow-button,
+.combo-box:editable > .arrow-button {
+    -fx-color: -outline-fill;
+    -fx-background-color: -fx-color;
+    -fx-background-insets: 0;
+}
+
+.spinner > .increment-arrow-button:hover,
+.spinner > .decrement-arrow-button:hover,
+.date-picker > .arrow-button:hover,
+.combo-box:editable > .arrow-button:hover {
+    -fx-color: -outline-hover;
+}
+
+.spinner > .increment-arrow-button:pressed,
+.spinner > .decrement-arrow-button:pressed,
+.date-picker > .arrow-button:pressed,
+.combo-box:editable > .arrow-button:pressed {
+    -fx-color: -outline-armed;
+}
+
+.spinner > .increment-arrow-button > .increment-arrow,
+.spinner > .decrement-arrow-button > .decrement-arrow,
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: -muted-foreground;
+    -fx-background-insets: 0;
+}
+
+/* Date picker popup */
+.date-picker-popup {
+    -fx-background: -background;
+    -fx-background-color: -fx-background;
+    -fx-padding: 0.25em;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -background;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button {
+    -fx-color: transparent;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button:hover {
+    -fx-color: -muted-hover;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button:armed {
+    -fx-color: -muted-armed;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button > .left-arrow,
+.date-picker-popup > .month-year-pane > .spinner > .button > .right-arrow {
+    -fx-background-color: -muted-foreground;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}
+
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: -background;
+}
+
+.date-picker-popup > * > .previous-month,
+.date-picker-popup > * > .next-month {
+    -fx-background: -muted;
+}
+
+.date-picker-popup > * > .day-name-cell {
+    -fx-text-fill: -muted-foreground;
+}
+
+.date-picker-popup > * > .today {
+    -fx-background-color: -primary-edge, -fx-background;
+}
+
+.date-picker-popup > * > .day-cell:hover {
+    -fx-background: -muted-hover;
+}
+
+.date-picker-popup > * > .selected,
+.date-picker-popup > * > .selected:hover {
+    -fx-background: -primary;
+    -fx-text-background-color: -primary-foreground;
+    -fx-background-color: -primary-edge, -fx-background;
+}
+
+.date-picker-popup > * > .today.selected {
+    -fx-background-color: -primary-edge, -fx-background, -primary-foreground, -fx-background;
+    -fx-background-insets: 1px, 2px, 3px, 4px;
+}
+
+.date-picker-popup > * > .day-cell:focused {
+    -fx-background-color: -ring, -fx-background;
+    -fx-background-insets: 1px, 3px;
+}
+
+.date-picker-popup > * > .today:focused {
+    -fx-background-color: -ring, -fx-background, -primary-edge, -fx-background;
+    -fx-background-insets: 1px, 3px, 4px, 5px;
+}
+
+.date-picker-popup > * > .today.selected:focused {
+    -fx-background-color: -ring, -fx-background, -primary-foreground, -fx-background;
+    -fx-background-insets: 1px, 3px, 4px, 5px;
+}
+
+/* The second date of a Hijrah date picker is muted, the text color where that would be unreadable */
+.date-picker-popup > .month-year-pane > .secondary-label {
+    -fx-text-fill: -muted-foreground;
+}
+
+.date-picker-popup > * > .day-cell > .secondary-text {
+    -fx-fill: -muted-foreground;
+}
+
+.date-picker-popup > * > .day-cell:hover > .secondary-text,
+.date-picker-popup > * > .selected > .secondary-text {
+    -fx-fill: -fx-text-background-color;
+}
+
+.date-picker-popup > * > .week-number-cell {
+    -fx-text-fill: -primary-text;
+}
+
+/* Check box */
+.check-box > .box {
+    -fx-color: -outline-fill;
+    -fx-background-color: -fx-color;
+    -fx-background-insets: 0;
+}
+
+.check-box:selected > .box,
+.check-box:indeterminate > .box {
+    -fx-color: -primary;
+    -fx-background-insets: 1px;
+}
+
+.check-box:hover > .box,
+.radio-button:hover > .radio {
+    -fx-color: -outline-hover;
+}
+
+.check-box:armed > .box,
+.radio-button:armed > .radio {
+    -fx-color: -outline-armed;
+}
+
+.check-box:selected:hover > .box,
+.check-box:indeterminate:hover > .box {
+    -fx-color: -primary-hover;
+}
+
+.check-box:selected:armed > .box,
+.check-box:indeterminate:armed > .box {
+    -fx-color: -primary-armed;
+}
+
+.check-box:selected > .box > .mark,
+.check-box:indeterminate > .box > .mark {
+    -fx-background-color: -primary-foreground;
+    -fx-background-insets: 0;
+}
+
+/* Radio button */
+.radio-button > .radio {
+    -fx-color: -outline-fill;
+    -fx-background: -fx-color;
+    -fx-background-color: -fx-background;
+    -fx-background-insets: 0;
+}
+
+/* A click does not deselect it, so it keeps the fill on which the dot has 3:1 */
+.radio-button:selected:hover > .radio,
+.radio-button:selected:armed > .radio {
+    -fx-color: -outline-fill;
+}
+
+.radio-button:selected > .radio > .dot {
+    -fx-background: -primary;
+    -fx-background-color: -primary-border, -fx-background;
+    -fx-background-insets: 0, 1px;
+}
+
+/* Slider */
+.slider > .track {
+    -fx-background-color: -input-border;
+    -fx-background-insets: 0;
+}
+
+.slider > .thumb {
+    -fx-color: -primary;
+    -fx-background-color: transparent, -primary-border, -fx-color;
+    -fx-background-insets: 0, 4px, 5px;
+    -fx-padding: 12px;
+    -fx-effect: null;
+}
+
+.slider > .thumb:hover {
+    -fx-color: -primary-hover;
+}
+
+.slider > .thumb:pressed {
+    -fx-color: -primary-armed;
+}
+
+.slider > .axis {
+    -fx-tick-label-font-size: 0.833333em;
+}
+
+/* Progress */
+.progress-bar,
+.progress-indicator {
+    -fx-accent: -primary;
+}
+
+.progress-bar > .track {
+    -fx-background-color: -muted;
+}
+
+.progress-bar > .bar,
+.progress-indicator > .determinate-indicator > .progress,
+.progress-indicator:indeterminate .segment {
+    -fx-background-color: -primary-border, -fx-accent;
+    -fx-background-insets: 0, 1px;
+}
+
+.progress-bar:indeterminate > .bar {
+    -fx-background-color: linear-gradient(to left, transparent, -primary-border),
+            linear-gradient(to left, transparent, -fx-accent);
+}
+
+.progress-indicator > .determinate-indicator > .indicator {
+    -fx-background-color: -border, -background;
+}
+
+.progress-indicator > .determinate-indicator > .tick {
+    -fx-background-color: -background;
+}
+
+/* On a fill, the spinner has the text color, a determinate indicator has its own background */
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .progress-indicator:indeterminate,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .progress-indicator:indeterminate,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .progress-indicator:indeterminate,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .progress-indicator:indeterminate,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .progress-indicator:indeterminate,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .progress-indicator:indeterminate,
+.button:default .progress-indicator:indeterminate,
+.toggle-button:selected .progress-indicator:indeterminate,
+.menu-item:focused .progress-indicator:indeterminate,
+.menu-bar > .container > .menu-button:hover .progress-indicator:indeterminate,
+.menu-bar > .container > .menu-button:focused .progress-indicator:indeterminate,
+.menu-bar > .container > .menu-button:showing .progress-indicator:indeterminate,
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:selected .progress-indicator:indeterminate {
+    -fx-accent: -fx-text-background-color;
+    -primary-border: -fx-text-background-color;
+}
+
+/* Titled pane */
+.titled-pane > .title {
+    -fx-color: -outline-fill;
+    -fx-background-color: -fx-color;
+}
+
+.titled-pane > .title:hover {
+    -fx-color: -outline-hover;
+}
+
+.titled-pane > .title:pressed {
+    -fx-color: -outline-armed;
+}
+
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: -muted-foreground;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}
+
+/* Tab pane */
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -input, -background;
+    -fx-background-insets: 0, 0 0 2px 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:disabled:hover {
+    -fx-background-color: null;
+}
+
+/* Underlined, as -primary-edge it has the contrast for the selected state (WCAG 1.4.11) */
+.tab-pane > .tab-header-area > .headers-region > .tab:selected,
+.tab-pane > .tab-header-area > .headers-region > .tab:selected:disabled:hover {
+    -fx-background-color: -primary-edge, -background;
+    -fx-background-insets: 0, 0 0 2px 0;
+}
+
+/*
+ * A 24px pointer target (WCAG 2.5.8)
+ * - The skin fixes the size to 16px
+ * - Unscaled, the shape of Modena limits the pointer target to the 8px cross
+ * - Scaled, the bounds follow the backgrounds: the transparent one grows them by 4px, the cross keeps its 8px
+ * - Without the shadow of Modena, as an effect is rendered in a pass of its own
+ */
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-close-button {
+    -fx-background-color: transparent, -muted-foreground;
+    -fx-background-insets: -4px, 4px;
+    -fx-scale-shape: true;
+    -fx-effect: null;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-close-button:hover {
+    -fx-background-color: transparent, -foreground;
+}
+
+/* The line toward the content on any side, as the skin rotates the header, Modena's insets per side do not */
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -border, -background;
+    -fx-background-insets: 0, 0 0 1px 0;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container {
+    -fx-padding: 0;
+}
+
+/*
+ * Centered on the tabs instead of at the bottom of the header
+ * - A translate, as the skin adds a bottom padding to the height of the button
+ */
+.tab-pane > .tab-header-area > .control-buttons-tab {
+    -fx-translate-y: -5px;
+}
+
+/*
+ * A 24px pointer target
+ * - The tab min height of 1.8333em makes it smaller below a 13px font
+ * - A taller button would move its arrow, as the skin puts it at the bottom of the header
+ * - The bounds follow the backgrounds: the transparent one grows them by 4px
+ */
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: -4px, 0;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button:hover {
+    -fx-background-color: transparent, -muted-hover;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button:pressed {
+    -fx-background-color: transparent, -muted-armed;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button > .arrow {
+    -fx-background-color: -muted-foreground;
+    -fx-background-insets: 0;
+}
+
+.tab-pane.floating > .tab-header-area {
+    -fx-background-color: -muted;
+    -fx-background-insets: 0 0 0.666667em 0;
+    -fx-padding: 0;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region {
+    -fx-padding: 0 0 0.666667em 0;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab {
+    -fx-background-insets: 3px;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -muted-hover;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:disabled:hover {
+    -fx-background-color: null;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:selected,
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:selected:disabled:hover {
+    -fx-text-base-color: -primary-foreground;
+    -fx-text-background-color: -primary-foreground;
+    -fx-background-color: -primary-edge, -primary;
+    -fx-background-insets: 3px, 4px;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:selected > .tab-container > .tab-close-button,
+.tab-pane.floating > .tab-header-area > .headers-region > .tab:selected > .tab-container > .tab-close-button:hover {
+    -fx-background-color: transparent, -primary-foreground;
+}
+
+/*
+ * Above the gap, which is on the container as a translate takes one unit
+ * - 1px less than on a plain tab pane
+ */
+.tab-pane.floating > .tab-header-area > .control-buttons-tab {
+    -fx-translate-y: -4px;
+}
+
+.tab-pane.floating > .tab-header-area > .control-buttons-tab > .container {
+    -fx-translate-y: -0.666667em;
+}
+
+.tab-pane.floating > .tab-content-area {
+    -fx-padding: 0;
+}
+
+/* Keep their frame, which Modena removes as its tab content has one */
+.tab-pane > * > .table-view,
+.tab-pane > * > .tree-table-view,
+.tab-pane > * > .list-view,
+.tab-pane > * > .tree-view {
+    -fx-background-insets: 0, 1px;
+    -fx-padding: 1px;
+}
+
+/* Virtualized controls */
+.table-view,
+.tree-table-view {
+    -fx-table-cell-border-color: -border;
+}
+
+.table-cell,
+.tree-table-cell {
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0.166667em 0.5em;
+    -fx-alignment: center-left;
+}
+
+.table-cell:focused,
+.tree-table-cell:focused {
+    -fx-background-color: null;
+}
+
+.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-padding: 0.25em 0.5em;
+}
+
+/* The backgrounds of Modena again, without its ring, which outranks them */
+.table-row-cell,
+.tree-table-row-cell {
+    -fx-background-color: -fx-table-cell-border-color, -fx-background;
+    -fx-background-insets: 0, 0 0 1px 0;
+}
+
+.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell,
+.tree-view > .virtual-flow > .clipped-container > .sheet > .tree-cell {
+    -fx-background-color: -fx-background;
+}
+
+/*
+ * For any focus, as the arrow keys do not make the focus of the mouse visible
+ * - Above the line of the row
+ */
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:focused,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:focused {
+    -fx-background-color: -ring, -fx-background;
+    -fx-background-insets: 0, 2px;
+}
+
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:focused,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:focused {
+    -fx-background-color: -ring, -fx-background;
+    -fx-background-insets: 0 0 1px 0, 2px 2px 3px 2px;
+}
+
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:selected {
+    -fx-text-background-color: -fx-selection-bar-text;
+    -fx-background: -fx-selection-bar;
+    -fx-background-color: -primary-edge, -fx-background;
+    -fx-background-insets: 0, 1px;
+}
+
+.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected {
+    -fx-text-background-color: -foreground;
+    -fx-background-color: -fx-selection-bar-non-focused;
+}
+
+.table-row-cell:filled:selected,
+.tree-table-row-cell:filled:selected {
+    -fx-text-background-color: -foreground;
+}
+
+.table-row-cell:filled > .table-cell:selected,
+.tree-table-row-cell:filled > .tree-table-cell:selected {
+    -fx-text-background-color: -foreground;
+    -fx-background-color: -input-border, -fx-selection-bar-non-focused;
+    -fx-background-insets: 0, 1px;
+}
+
+/* A bar instead of an outline, which the lines of the rows would double or the viewport clip */
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected {
+    -fx-background-insets: 0, 0 0 0 3px;
+}
+
+.table-view:focused:row-selection > .virtual-flow > .clipped-container > .sheet > .table-row-cell:focused,
+.tree-table-view:focused:row-selection > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:focused {
+    -fx-background-color: -border, -ring, -fx-background;
+    -fx-background-insets: 0, 0 0 1px 0, 2px 2px 3px 2px;
+}
+
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tree-table-view > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected {
+    -fx-background-color: -border, -fx-selection-bar-non-focused;
+    -fx-background-insets: 0, 0 0 1px 0;
+}
+
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected {
+    -fx-background-color: -border, -primary-edge, -fx-background;
+    -fx-background-insets: 0, 0 0 1px 0, 0 0 1px 3px;
+}
+
+/* The focused cell of a multiple selection */
+.list-view:focus-visible > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected:focused,
+.tree-view:focus-visible > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:selected:focused,
+.table-view:focus-visible > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected:focused,
+.tree-table-view:focus-visible > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected:focused,
+.table-view:focus-visible > .virtual-flow > .clipped-container > .sheet > .table-row-cell .table-cell:selected:focused,
+.tree-table-view:focus-visible > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell .tree-table-cell:selected:focused {
+    -fx-background: -primary-hover;
+    -selection-hover: -primary;
+}
+
+/* The check box cell of Modena, without the padding of a cell, also for the tree table, which Modena does not style */
+.check-box-table-cell,
+.check-box-tree-table-cell {
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+
+.check-box-tree-table-cell > .check-box {
+    -fx-font-size: 0.8em;
+    -fx-padding: 0 0 1px 0;
+}
+
+/* Not dimmed while the table is not editable, as in Modena */
+.check-box-table-cell > .check-box:disabled,
+.check-box-tree-table-cell > .check-box:disabled {
+    -fx-opacity: 100%;
+}
+
+/* Built on -fx-color, which a color class on a parent sets */
+.table-view > .column-header-background,
+.tree-table-view > .column-header-background {
+    -fx-color: -fx-base;
+}
+
+.table-view .column-header .label,
+.tree-table-view .column-header .label {
+    -fx-text-alignment: center;
+}
+
+.table-view .column-drag-header,
+.tree-table-view .column-drag-header {
+    -fx-text-background-color: -fx-selection-bar-text;
+}
+
+.table-view .column-overlay,
+.tree-table-view .column-overlay {
+    -fx-background-color: -foreground;
+    -fx-opacity: 10%;
+}
+
+/* Scroll bar */
+.scroll-bar,
+.corner {
+    -fx-color: -background;
+    -fx-background-color: -fx-color;
+}
+
+/* 16px wide, without arrows */
+.scroll-bar:vertical > .increment-button,
+.scroll-bar:vertical > .decrement-button {
+    -fx-padding: 0 8px 0 8px;
+}
+
+.scroll-bar:horizontal > .increment-button,
+.scroll-bar:horizontal > .decrement-button {
+    -fx-padding: 8px 0 8px 0;
+}
+
+/* Not over the frame of a list, tree or table, which would make them 15px */
+.virtual-flow > .scroll-bar {
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-padding: 0;
+}
+
+.scroll-bar .thumb {
+    -fx-color: -input;
+    -fx-background-color: -fx-color;
+    -fx-background-insets: 3px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-color: -muted-foreground;
+}
+
+.scroll-bar .thumb:pressed {
+    -fx-color: -foreground;
+}
+
+.text-area .scroll-bar,
+.text-area .corner {
+    -fx-color: transparent;
+}
+
+.text-area .scroll-bar:vertical {
+    -fx-padding: 5px 5px 5px 0;
+}
+
+.text-area .scroll-bar:horizontal {
+    -fx-padding: 0 5px 5px 5px;
+}
+
+/* Dialog */
+.dialog-pane:header .header-panel {
+    -fx-background-color: -border, -background;
+}
+
+/* A gap on its sides, so the frame and the ring are on its scroll pane */
+.dialog-pane > .text-area.expandable-content {
+    -fx-background-color: null;
+    -fx-padding: 0 0.666667em;
+}
+
+.dialog-pane > .text-area.expandable-content > .scroll-pane {
+    -fx-background-color: -fx-color;
+}
+
+/* Modena takes it out of the focus traversal, so the details can not be shown by keyboard */
+.dialog-pane > .button-bar > .container > .details-button {
+    -fx-focus-traversable: true;
+    -fx-text-fill: -primary-text;
+    -fx-underline: true;
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-show-delay: 100ms;
+    -fx-show-duration: indefinite;
+    -fx-hide-delay: 100ms;
+    -fx-font-weight: normal;
+
+    /* Not the text colors of its owner, which a graphic in it would take */
+    -fx-background: -foreground;
+    -fx-text-base-color: -background;
+    -fx-text-background-color: -background;
+    -fx-text-fill: -background;
+    -fx-background-color: -fx-background;
+    -fx-effect: null;
+}
+
+/* Split pane */
+.split-pane:horizontal > .split-pane-divider {
+    -fx-background-color: transparent, -border, -muted;
+    -fx-background-insets: 0 -9px 0 -9px, 0, 0 1px 0 1px;
+}
+
+.split-pane:vertical > .split-pane-divider {
+    -fx-background-color: transparent, -border, -muted;
+    -fx-background-insets: -9px 0 -9px 0, 0, 1px 0 1px 0;
+}
+
+/*
+ * Text
+ * - Has the text color of a label, Modena leaves it black
+ * - A tick label keeps the -fx-tick-label-fill of its axis
+ */
+Text {
+    -fx-fill: -fx-text-background-color;
+}
+
+.axis > Text {
+    -fx-fill: inherit;
+}
+
+/*
+ * Hyperlink
+ * - Without padding, so it lines up with the text around it
+ * - The link color is set as both text colors Modena uses for a link, so a graphic takes it as well
+ * - The states of a ghost button, as a color change of thin text has no room on some backgrounds
+ */
+.hyperlink {
+    -fx-accent: -link;
+    -fx-text-background-color: -fx-accent;
+    -fx-text-fill: -fx-accent;
+    -fx-underline: true;
+    -fx-padding: 0;
+}
+
+.hyperlink:hover,
+.dialog-pane > .button-bar > .container > .details-button:hover {
+    -fx-background-color: -link-hover;
+}
+
+.hyperlink:armed,
+.dialog-pane > .button-bar > .container > .details-button:armed {
+    -fx-background-color: -link-armed;
+}
+
+/* Separator, a sharp 1px line, the size the border insets of Modena leave */
+.separator:horizontal .line,
+.separator:vertical .line {
+    -fx-background-color: -border;
+}
+
+/*
+ * Chart
+ * - The series are colored modulo 8
+ * - The bubble fill is not Modena's -fx-bubble-fill, which is only defined in its chart rules, not on its root
+ */
+.default-color1 { -chart: -chart-2; -chart-trans: CHART_COLOR_2_TRANS_70; }
+.default-color2 { -chart: -chart-3; -chart-trans: CHART_COLOR_3_TRANS_70; }
+.default-color3 { -chart: -chart-4; -chart-trans: CHART_COLOR_4_TRANS_70; }
+.default-color4 { -chart: -chart-5; -chart-trans: CHART_COLOR_5_TRANS_70; }
+.default-color5 { -chart: -chart-6; -chart-trans: CHART_COLOR_6_TRANS_70; }
+.default-color6 { -chart: -chart-7; -chart-trans: CHART_COLOR_7_TRANS_70; }
+.default-color7 { -chart: -chart-8; -chart-trans: CHART_COLOR_8_TRANS_70; }
+
+.chart-symbol,
+.chart-bar,
+.chart-pie {
+    -fx-background-color: -chart;
+}
+
+.stacked-bar-chart .chart-content .chart-bar {
+    -fx-background-insets: 1px 0 0 0;
+}
+
+.stacked-bar-chart:horizontal .chart-content .chart-bar {
+    -fx-background-insets: 0 1px 0 0;
+}
+
+.chart-legend-item-symbol.chart-line-symbol,
+.chart-legend-item-symbol.chart-area-symbol,
+.chart-legend-item-symbol.chart-bar,
+.chart-legend-item-symbol.chart-bubble,
+.chart-legend-item-symbol.chart-pie {
+    -fx-background-color: -chart;
+    -fx-background-insets: 0;
+    -fx-border-color: null;
+    -fx-padding: 5px;
+}
+
+.negative.chart-pie {
+    -fx-background-color: null;
+}
+
+.default-color5.chart-symbol,
+.default-color6.chart-symbol,
+.default-color7.chart-symbol {
+    -fx-background-color: -chart, -fx-background;
+}
+
+.chart-line-symbol,
+.chart-area-symbol {
+    -fx-background-color: -chart, -fx-background;
+}
+
+.chart-series-area-fill {
+    -fx-fill: -chart;
+    -fx-opacity: 20%;
+}
+
+.chart-bubble {
+    -fx-background-color: -chart-trans;
+    -fx-border-color: -chart;
+}
+
+.axis {
+    AXIS_COLOR: -input;
+    -fx-tick-label-font-size: 1em;
+    -fx-tick-label-fill: -muted-foreground;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: -input;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: -border;
+    -fx-stroke-dash-array: null;
+}
+
+.chart-vertical-zero-line,
+.chart-horizontal-zero-line {
+    -fx-stroke: -input;
+}
+
+/* Pagination */
+.pagination > .pagination-control .left-arrow,
+.pagination > .pagination-control .right-arrow {
+    -fx-background-color: -fx-text-base-color;
+    -fx-background-insets: 0;
+}
+
+/* The arrows centered, the padding of Modena makes room for its insets */
+.pagination > .pagination-control > .control-box > .left-arrow-button,
+.pagination > .pagination-control > .control-box > .right-arrow-button {
+    -fx-padding: 0;
+}
+
+.pagination > .pagination-control > .control-box > .bullet-button {
+    -fx-background-color: transparent, -input;
+    -fx-background-insets: 0, 6px;
+    -fx-background-radius: 0, 4em;
+}
+
+.pagination > .pagination-control > .control-box > .bullet-button:hover {
+    -fx-background-color: transparent, -primary-hover;
+}
+
+.pagination > .pagination-control > .control-box > .bullet-button:armed {
+    -fx-background-color: transparent, -primary-armed;
+}
+
+.pagination > .pagination-control > .control-box > .bullet-button:selected {
+    -fx-background-color: transparent, -primary-border, -primary;
+    -fx-background-insets: 0, 6px, 7px;
+}
+
+/*****************/
+/* No background */
+/*****************/
+
+/*
+ * Parts without the background of Modena
+ * - Titled pane content: flat. Its frame is the border of Modena, with square corners, as JavaFX does not clip a
+ *   filled child to rounded ones
+ * - Floating tab content: without the frame of Modena
+ */
+.split-menu-button,
+.menu-bar > .container > .menu-button,
+.titled-pane > .content,
+.text-area .content,
+.color-picker > .arrow-button,
+.date-picker-popup > .month-year-pane > .spinner,
+.progress-indicator:indeterminate > .spinner,
+.tab-pane > .tab-header-area > .headers-region > .tab,
+.tab-pane.floating > .tab-content-area,
+.chart-legend {
+    -fx-background-color: null;
+}
+
+/*************/
+/* No effect */
+/*************/
+
+/* Popups without the shadow of Modena, effects.css has the one of the theme */
+.context-menu,
+.combo-box-popup > .list-view,
+.color-palette,
+.date-picker-popup {
+    -fx-effect: null;
+}
+
+/***********/
+/* Borders */
+/***********/
+
+/* Popups */
+.context-menu,
+.combo-box-popup > .list-view,
+.color-palette,
+.date-picker-popup,
+.date-picker-popup > * > .day-cell {
+    -fx-border-color: -border;
+}
+
+/* Bars, toward the content */
+.menu-bar,
+.tool-bar {
+    -fx-border-color: -border;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.tool-bar.bottom {
+    -fx-border-width: 1px 0 0 0;
+}
+
+.tool-bar:vertical {
+    -fx-border-width: 0 1px 0 0;
+}
+
+.tool-bar:vertical.right {
+    -fx-border-width: 0 0 0 1px;
+}
+
+/* Buttons */
+.button,
+.toggle-button,
+.menu-button,
+.split-menu-button > .label {
+    -fx-border-color: -outline;
+}
+
+.button:default {
+    -fx-border-color: -fx-color;
+}
+
+.toggle-button:selected {
+    -fx-border-color: -primary-border;
+}
+
+.button.center-pill,
+.button.right-pill,
+.toggle-button.center-pill,
+.toggle-button.right-pill {
+    -fx-border-width: 1px 1px 1px 0;
+}
+
+/* The border of the label separates the arrow button */
+.split-menu-button > .arrow-button {
+    -fx-border-color: -outline;
+    -fx-border-width: 1px 1px 1px 0;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button {
+    -fx-border-color: transparent;
+}
+
+.menu-bar > .container > .menu-button,
+.pagination > .pagination-control > .control-box > .bullet-button {
+    -fx-border-width: 0;
+}
+
+.hyperlink {
+    -fx-border-color: transparent;
+    -fx-border-style: solid;
+}
+
+/* Inputs */
+.text-input,
+.check-box > .box,
+.radio-button > .radio {
+    -fx-border-color: -input-border;
+}
+
+.radio-button > .radio {
+    -fx-border-radius: 1em;
+}
+
+.check-box:selected > .box,
+.check-box:indeterminate > .box {
+    -fx-border-color: -primary-border;
+}
+
+.list-view:focused > .virtual-flow > .clipped-container > .sheet > .list-cell:selected .button:default,
+.tree-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-cell:selected .button:default,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:selected .button:default,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:selected .button:default,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:selected .button:default,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:selected .button:default {
+    -fx-border-color: -primary-foreground;
+}
+
+.combo-box,
+.choice-box,
+.color-picker,
+.date-picker,
+.spinner {
+    -fx-border-color: -outline;
+}
+
+/* Inside the border of their control */
+.combo-box > .text-field,
+.date-picker > .text-field,
+.spinner > .text-field,
+.progress-indicator:indeterminate > .spinner {
+    -fx-border-width: 0;
+}
+
+.date-picker-popup > .month-year-pane > .spinner {
+    -fx-border-color: null;
+}
+
+/* Titled pane, one line between the panes of an accordion */
+.titled-pane > .title {
+    -fx-border-color: -border;
+}
+
+.accordion > .titled-pane > .title {
+    -fx-border-insets: -1px 0 0 0;
+}
+
+/* Like a list, a text area has no frame of its own in a split or titled pane */
+.split-pane > * > .text-area,
+.titled-pane > .content > .text-area {
+    -fx-border-color: transparent;
+}
+
+/* Room for the focus ring of the selected tab */
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+    -fx-border-insets: 0 0 2px 0;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab {
+    -fx-border-insets: 1px;
+}
+
+.dialog-pane > .text-area.expandable-content {
+    -fx-border-color: null;
+}
+
+.dialog-pane > .text-area.expandable-content > .scroll-pane {
+    -fx-border-color: -input;
+}
+
+.separator:horizontal .line,
+.separator:vertical .line {
+    -fx-border-width: 0;
+}
+
+/*********/
+/* Focus */
+/*********/
+
+.titled-pane:focus-visible > .title {
+    -fx-border-color: -border, -ring;
+    -fx-border-width: 1px, 3px;
+    -fx-border-insets: 0, -3px;
+}
+
+.accordion > .titled-pane:focus-visible > .title {
+    -fx-border-insets: -1px 0 0 0, -3px;
+}
+
+/* Room for the focus ring of its panes, as the accordion clips to its bounds */
+.accordion {
+    -fx-padding: 3px;
+}
+
+.color-palette-region > .color-square.hover-square {
+    -fx-background-color: transparent, -background;
+    -fx-border-width: 2px;
+    -fx-border-insets: -3px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.tab-pane:focus-visible > .tab-header-area > .headers-region > .tab:selected {
+    -fx-border-color: -ring;
+}
+
+.dialog-pane > .text-area.expandable-content:focused > .scroll-pane {
+    -fx-border-color: -ring, -ring;
+    -fx-border-width: 1px, 3px;
+    -fx-border-insets: 0, -3px;
+}
+
+.button:focus-visible,
+.toggle-button:focus-visible,
+.menu-button:focus-visible,
+.text-input:focused,
+.combo-box:focus-visible,
+.combo-box:editable:focused,
+.choice-box:focus-visible,
+.color-picker:focus-visible,
+.check-box:focus-visible > .box,
+.radio-button:focus-visible > .radio,
+.date-picker:focus-visible,
+.date-picker:editable:focused,
+.spinner:contains-focus,
+.hyperlink:focus-visible,
+.dialog-pane > .button-bar > .container > .details-button:focus-visible {
+    -fx-border-width: 1px, 3px;
+    -fx-border-insets: 0, -3px;
+}
+
+.button:focus-visible,
+.toggle-button:focus-visible,
+.menu-button:focus-visible,
+.split-menu-button:focus-visible,
+.text-input:focused,
+.combo-box:focus-visible,
+.combo-box:editable:focused,
+.choice-box:focus-visible,
+.color-picker:focus-visible,
+.check-box:focus-visible,
+.radio-button:focus-visible,
+.date-picker:focus-visible,
+.date-picker:editable:focused,
+.spinner:contains-focus,
+.hyperlink:focus-visible,
+.dialog-pane > .button-bar > .container > .details-button:focus-visible,
+.titled-pane:focus-visible,
+.titled-pane:focus-visible > .title,
+.tool-bar-overflow-button:focus-visible {
+    -fx-view-order: -1;
+}
+
+.button:focus-visible,
+.toggle-button:focus-visible,
+.menu-button:focus-visible {
+    -fx-border-color: -outline, -ring;
+}
+
+.button:default:focus-visible {
+    -fx-border-color: -fx-color, -ring;
+}
+
+.toggle-button:selected:focus-visible {
+    -fx-border-color: -primary-border, -ring;
+}
+
+.button.center-pill:focus-visible,
+.button.right-pill:focus-visible,
+.toggle-button.center-pill:focus-visible,
+.toggle-button.right-pill:focus-visible {
+    -fx-border-width: 1px 1px 1px 0, 3px;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button:focus-visible {
+    -fx-border-color: transparent, -ring;
+}
+
+.pagination:focus-visible > .pagination-control > .control-box > .number-button:selected {
+    -fx-border-color: -primary-border, -ring;
+    -fx-border-width: 1px, 3px;
+    -fx-border-insets: 0, -3px;
+    -fx-view-order: -1;
+}
+
+.pagination:focus-visible > .pagination-control > .control-box > .bullet-button:selected {
+    -fx-background-color: transparent, -ring, -background, -primary-border, -primary;
+    -fx-background-insets: 0, 2px, 4px, 6px, 7px;
+}
+
+.hyperlink:focus-visible,
+.dialog-pane > .button-bar > .container > .details-button:focus-visible {
+    -fx-border-color: transparent, -ring;
+}
+
+.split-menu-button:focus-visible,
+.tool-bar-overflow-button:focus-visible {
+    -fx-border-color: -ring;
+    -fx-border-width: 3px;
+    -fx-border-insets: -3px;
+}
+
+/* Backgrounds, as a border would grow the thumb: the ring and a gap to the track */
+.slider:focus-visible > .thumb {
+    -fx-background-color: transparent, -ring, -background, -primary-border, -fx-color;
+    -fx-background-insets: 0, -1px, 2px, 4px, 5px;
+}
+
+.text-input:focused,
+.combo-box:focus-visible,
+.combo-box:editable:focused,
+.choice-box:focus-visible,
+.color-picker:focus-visible,
+.check-box:focus-visible > .box,
+.radio-button:focus-visible > .radio,
+.date-picker:focus-visible,
+.date-picker:editable:focused,
+.spinner:contains-focus {
+    -fx-border-color: -ring, -ring;
+}
+
+/* Focused, a list, tree, table, scroll or split pane keeps its frame: Modena has a ring for any focus */
+.list-view:focused,
+.tree-view:focused,
+.table-view:focused,
+.tree-table-view:focused {
+    -fx-background-color: -fx-box-border, -fx-control-inner-background;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 0;
+}
+
+.scroll-pane:focused,
+.split-pane:focused {
+    -fx-background-color: -fx-box-border, -fx-background;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 0;
+}
+
+/* Filled, Modena leaves them transparent on the content of a titled pane, which can be a card */
+.titled-pane > .content > .list-view,
+.titled-pane > .content > .tree-view,
+.titled-pane > .content > .table-view,
+.titled-pane > .content > .tree-table-view {
+    -fx-background-color: -fx-box-border, -fx-control-inner-background;
+}
+
+/* Frameless where their container has the frame */
+.split-pane > * > .list-view:focused,
+.split-pane > * > .tree-view:focused,
+.split-pane > * > .table-view:focused,
+.split-pane > * > .tree-table-view:focused,
+.split-pane > * > .scroll-pane:focused,
+.split-pane > * > .split-pane:focused,
+.titled-pane > .content > .list-view:focused,
+.titled-pane > .content > .tree-view:focused,
+.titled-pane > .content > .table-view:focused,
+.titled-pane > .content > .tree-table-view:focused,
+.titled-pane > .content > .scroll-pane:focused,
+.titled-pane > .content > .split-pane:focused,
+.tab-pane > * > .scroll-pane:focused,
+.tab-pane > * > .split-pane:focused,
+.scroll-pane.edge-to-edge:focused {
+    -fx-background-insets: 0, 0;
+}
+
+/*
+ * The keyboard focus of a list, tree, table, scroll or split pane is a ring inside
+ * - With cells or content, they cover all but its outer line and show the focus themselves
+ * - Empty, it has no cell, so the ring shows the focus
+ */
+.list-view:focus-visible,
+.tree-view:focus-visible,
+.table-view:focus-visible,
+.tree-table-view:focus-visible,
+.tab-pane > * > .list-view:focus-visible,
+.tab-pane > * > .tree-view:focus-visible,
+.tab-pane > * > .table-view:focus-visible,
+.tab-pane > * > .tree-table-view:focus-visible,
+.titled-pane > .content > .list-view:focus-visible,
+.titled-pane > .content > .tree-view:focus-visible,
+.titled-pane > .content > .table-view:focus-visible,
+.titled-pane > .content > .tree-table-view:focus-visible {
+    -fx-background-color: -ring, -fx-control-inner-background;
+    -fx-background-insets: 0, 2px;
+}
+
+.scroll-pane:focus-visible,
+.split-pane:focus-visible {
+    -fx-background-color: -ring, -fx-background;
+    -fx-background-insets: 0, 2px;
+}
+
+.split-pane > * > .list-view:focus-visible,
+.split-pane > * > .tree-view:focus-visible,
+.split-pane > * > .table-view:focus-visible,
+.split-pane > * > .tree-table-view:focus-visible,
+.split-pane > * > .scroll-pane:focus-visible,
+.split-pane > * > .split-pane:focus-visible,
+.titled-pane > .content > .scroll-pane:focus-visible,
+.titled-pane > .content > .split-pane:focus-visible,
+.tab-pane > * > .scroll-pane:focus-visible,
+.tab-pane > * > .split-pane:focus-visible,
+.scroll-pane.edge-to-edge:focus-visible {
+    -fx-background-insets: 0, 2px;
+}
+
+/*
+ * In a tab, split or titled pane, which clip, the ring of a text area is inside
+ * - A 3px border, as the scroll pane would cover a background
+ * - The padding is the room for it while unfocused, so the text does not move
+ */
+.tab-pane > * > .text-area,
+.split-pane > * > .text-area,
+.titled-pane > .content > .text-area {
+    -fx-padding: 2px;
+}
+
+.tab-pane > * > .text-area:focused,
+.split-pane > * > .text-area:focused,
+.titled-pane > .content > .text-area:focused {
+    -fx-border-color: -ring;
+    -fx-border-width: 3px;
+    -fx-padding: 0;
+}
+
+/****************/
+/* Cell editors */
+/****************/
+
+/* In a cell, which clips, the ring is inside like the one of a focused cell */
+.table-cell > .text-area:focused,
+.tree-table-cell > .text-area:focused,
+.list-cell > .text-area:focused,
+.tree-cell > .text-area:focused {
+    -fx-background-color: -ring, -fx-color;
+    -fx-background-insets: 0, 2px;
+    -fx-border-color: -ring;
+}
+
+/*
+ * The text field, combo box and choice box of a cell, as in a grid
+ * - Fit a fixed cell size and grow with it
+ * - Their text stays in place
+ * - Their frame covers the padding of the cell up to the edges
+ */
+.table-cell > .text-field,
+.tree-table-cell > .text-field,
+.list-cell > .text-field,
+.tree-cell > .text-field,
+.table-cell > .combo-box,
+.tree-table-cell > .combo-box,
+.list-cell > .combo-box,
+.tree-cell > .combo-box,
+.table-cell > .choice-box,
+.tree-table-cell > .choice-box,
+.list-cell > .choice-box,
+.tree-cell > .choice-box {
+    -fx-max-height: infinity;
+}
+
+/* The skin moves the text right by half the caret */
+.table-cell > .text-field,
+.tree-table-cell > .text-field,
+.list-cell > .text-field,
+.tree-cell > .text-field {
+    -fx-padding: 0 0 0 -1px;
+}
+
+.table-cell > .combo-box > .list-cell,
+.tree-table-cell > .combo-box > .list-cell,
+.list-cell > .combo-box > .list-cell,
+.tree-cell > .combo-box > .list-cell,
+.table-cell > .choice-box > .label,
+.tree-table-cell > .choice-box > .label,
+.list-cell > .choice-box > .label,
+.tree-cell > .choice-box > .label,
+.table-cell > .choice-box,
+.tree-table-cell > .choice-box,
+.list-cell > .choice-box,
+.tree-cell > .choice-box {
+    -fx-padding: 0;
+}
+
+.table-cell > .combo-box > .list-cell,
+.tree-table-cell > .combo-box > .list-cell,
+.table-cell > .choice-box > .label,
+.tree-table-cell > .choice-box > .label {
+    -fx-max-height: infinity;
+}
+
+/* Fits the cell, also where the fixed cell size of its list, which its button cell takes, is higher */
+.table-cell > .combo-box,
+.tree-table-cell > .combo-box {
+    -fx-min-height: 0;
+    -fx-pref-height: 0;
+}
+
+/* The arrow as far from the frame as outside of a cell, where the frame is outside by the inset of the cell */
+.table-cell > .combo-box > .arrow-button,
+.tree-table-cell > .combo-box > .arrow-button,
+.table-cell > .choice-box > .open-button,
+.tree-table-cell > .choice-box > .open-button {
+    -fx-padding: 0.5em 0.166667em 0.5em 0.833333em;
+}
+
+.list-cell > .combo-box > .arrow-button,
+.list-cell > .choice-box > .open-button {
+    -fx-padding: 0.5em 0.25em 0.5em 0.833333em;
+}
+
+.tree-cell > .combo-box > .arrow-button,
+.tree-cell > .choice-box > .open-button {
+    -fx-padding: 0.5em 0.5em 0.5em 0.833333em;
+}
+
+/*
+ * The padding and the 1px border of Modena, which a cell of the table takes, at 12px. Further down, as a fixed cell
+ * size takes the bottom padding twice (a JavaFX bug), and the frame may cover the line of the row
+ */
+.table-cell > .text-field,
+.tree-table-cell > .text-field,
+.table-cell > .combo-box,
+.tree-table-cell > .combo-box,
+.table-cell > .choice-box,
+.tree-table-cell > .choice-box {
+    -fx-background-insets: -0.25em -0.583333em -0.333333em;
+    -fx-border-insets: -0.25em -0.583333em -0.333333em;
+}
+
+.list-cell > .text-field,
+.list-cell > .combo-box,
+.list-cell > .choice-box {
+    -fx-background-insets: -0.25em -0.5em;
+    -fx-border-insets: -0.25em -0.5em;
+}
+
+.tree-cell > .text-field,
+.tree-cell > .combo-box,
+.tree-cell > .choice-box {
+    -fx-background-insets: -0.25em;
+    -fx-border-insets: -0.25em;
+}
+
+.table-cell > .text-field:focused,
+.tree-table-cell > .text-field:focused,
+.list-cell > .text-field:focused,
+.tree-cell > .text-field:focused,
+.table-cell > .combo-box:focus-visible,
+.tree-table-cell > .combo-box:focus-visible,
+.list-cell > .combo-box:focus-visible,
+.tree-cell > .combo-box:focus-visible,
+.table-cell > .choice-box:focus-visible,
+.tree-table-cell > .choice-box:focus-visible,
+.list-cell > .choice-box:focus-visible,
+.tree-cell > .choice-box:focus-visible {
+    -fx-background-color: -fx-color;
+    -fx-border-color: -ring;
+    -fx-border-width: 2px;
+}
+
+/* Fits a fixed cell size */
+.table-cell > .text-area .content,
+.tree-table-cell > .text-area .content,
+.list-cell > .text-area .content,
+.tree-cell > .text-area .content {
+    -fx-padding: 0 0.583333em;
+}
+
+/* Room for its 2px ring in a cell, which takes the padding. The content of a text area covers a ring in the fill */
+.table-cell > .spinner,
+.tree-table-cell > .spinner,
+.list-cell > .spinner,
+.tree-cell > .spinner,
+.table-cell > .text-area,
+.tree-table-cell > .text-area,
+.list-cell > .text-area,
+.tree-cell > .text-area {
+    -fx-padding: 1px;
+}
+
+.table-cell > .spinner:contains-focus,
+.tree-table-cell > .spinner:contains-focus,
+.list-cell > .spinner:contains-focus,
+.tree-cell > .spinner:contains-focus,
+.table-cell > .text-area:focused,
+.tree-table-cell > .text-area:focused,
+.list-cell > .text-area:focused,
+.tree-cell > .text-area:focused {
+    -fx-border-color: -ring;
+    -fx-border-width: 2px;
+    -fx-padding: 0;
+}
+
+/* The always visible combo box of a cell, e.g. of extended-table, which sets :editable, is transparent */
+.table-cell:editable > .combo-box,
+.tree-table-cell:editable > .combo-box,
+.table-cell > .combo-box:disabled,
+.tree-table-cell > .combo-box:disabled {
+    -fx-background-color: null;
+    -fx-border-color: transparent;
+}
+
+.table-cell:editable > .combo-box:focus-visible,
+.tree-table-cell:editable > .combo-box:focus-visible {
+    -fx-background-color: null;
+}
+
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected > .table-cell:editable > .combo-box,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled:selected > .tree-table-cell:editable > .combo-box,
+.table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell > .table-cell:editable:selected > .combo-box,
+.tree-table-view:focused > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell > .tree-table-cell:editable:selected > .combo-box {
+    -fx-text-base-color: -fx-selection-bar-text;
+    -muted-foreground: -fx-selection-bar-text;
+}
+
+/*****************/
+/* Editing cells */
+/*****************/
+
+/*
+ * A cell with :editing, which JavaFX does not have yet, draws the frame on whole pixels instead of its editor
+ * - Like the ring of a focused cell, the whole path wins over the selection
+ * - The editor keeps its insets, so its text stays in place
+ * - Last, as the rules of the editors are as specific as those above
+ */
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled > .table-cell:editing,
+.tree-table-view > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled > .tree-table-cell:editing,
+.list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:editing,
+.tree-view > .virtual-flow > .clipped-container > .sheet > .tree-cell:filled:editing {
+    -fx-text-background-color: -foreground;
+    -fx-background: -outline-fill;
+    -fx-background-color: -ring, -fx-background;
+    -fx-background-insets: 0, 2px;
+}
+
+.table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled > .table-cell:editing,
+.tree-table-view > .virtual-flow > .clipped-container > .sheet > .tree-table-row-cell:filled > .tree-table-cell:editing {
+    -fx-background-insets: 0 0 1px 0, 2px 2px 3px 2px;
+}
+
+.table-cell:editing > .text-field,
+.tree-table-cell:editing > .text-field,
+.list-cell:editing > .text-field,
+.tree-cell:editing > .text-field,
+.table-cell:editing > .combo-box,
+.tree-table-cell:editing > .combo-box,
+.list-cell:editing > .combo-box,
+.tree-cell:editing > .combo-box,
+.table-cell:editing > .choice-box,
+.tree-table-cell:editing > .choice-box,
+.list-cell:editing > .choice-box,
+.tree-cell:editing > .choice-box,
+.table-cell:editing > .text-area,
+.tree-table-cell:editing > .text-area,
+.list-cell:editing > .text-area,
+.tree-cell:editing > .text-area {
+    -fx-background-color: null;
+    -fx-border-color: transparent;
+}
+
+/* Fits a line of a fixed cell size, with the text of the cell */
+.table-cell:editing > .text-area,
+.tree-table-cell:editing > .text-area,
+.list-cell:editing > .text-area,
+.tree-cell:editing > .text-area {
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.table-cell:editing > .text-area .content,
+.tree-table-cell:editing > .text-area .content,
+.list-cell:editing > .text-area .content,
+.tree-cell:editing > .text-area .content {
+    -fx-padding: 0;
+}
+
+/* The ring of the cell replaces the one of its check box */
+.table-cell:editing > .check-box:focus-visible > .box,
+.tree-table-cell:editing > .check-box:focus-visible > .box,
+.list-cell:editing > .check-box:focus-visible > .box,
+.tree-cell:editing > .check-box:focus-visible > .box {
+    -fx-border-color: -input-border, transparent;
+}
+
+.table-cell:editing > .check-box:selected:focus-visible > .box,
+.tree-table-cell:editing > .check-box:selected:focus-visible > .box,
+.list-cell:editing > .check-box:selected:focus-visible > .box,
+.tree-cell:editing > .check-box:selected:focus-visible > .box,
+.table-cell:editing > .check-box:indeterminate:focus-visible > .box,
+.tree-table-cell:editing > .check-box:indeterminate:focus-visible > .box,
+.list-cell:editing > .check-box:indeterminate:focus-visible > .box,
+.tree-cell:editing > .check-box:indeterminate:focus-visible > .box {
+    -fx-border-color: -primary-border, transparent;
+}
+
+/***************/
+/* Target size */
+/***************/
+
+.pagination > .pagination-control > .control-box > .number-button,
+.pagination > .pagination-control > .control-box > .bullet-button,
+.pagination > .pagination-control > .control-box > .left-arrow-button,
+.pagination > .pagination-control > .control-box > .right-arrow-button,
+.date-picker-popup > .month-year-pane > .spinner > .button {
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+}
+
+.tool-bar-overflow-button {
+    -fx-padding: 12px;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button {
+    -fx-padding: 7px 8px 9px 7px;
+}
+
+.spinner.arrows-on-right-horizontal > .increment-arrow-button,
+.spinner.arrows-on-right-horizontal > .decrement-arrow-button,
+.spinner.arrows-on-left-horizontal > .increment-arrow-button,
+.spinner.arrows-on-left-horizontal > .decrement-arrow-button,
+.spinner.split-arrows-horizontal > .increment-arrow-button,
+.spinner.split-arrows-horizontal > .decrement-arrow-button {
+    -fx-padding: 0.333333em 10px;
+}
+
+/******************/
+/* Disabled state */
+/******************/
+
+.label:disabled,
+.button:disabled,
+.toggle-button:disabled,
+.radio-button:disabled,
+.check-box:disabled,
+.hyperlink:disabled,
+.menu-button:disabled,
+.split-menu-button:disabled,
+.slider:disabled,
+.scroll-bar:disabled,
+.progress-bar:disabled,
+.progress-indicator:disabled,
+.text-input:disabled,
+.choice-box:disabled,
+.combo-box-base:disabled,
+.date-cell:disabled > *,
+.list-view:disabled,
+.tree-view:disabled,
+.table-view:disabled,
+.tree-table-view:disabled,
+.titled-pane:disabled > .title,
+.tab-pane > .tab-header-area > .headers-region > .tab:disabled,
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button:disabled,
+.tool-bar-overflow-button:disabled,
+.menu-item:disabled,
+.spinner:disabled,
+.chart:disabled {
+    -fx-opacity: 50%;
+}
+
+/* Like a pane, only the controls in the content and the scroll bars are dimmed, on their own */
+.scroll-pane:disabled {
+    -fx-opacity: 100%;
+}
+
+/* Parts that are disabled with their control and would be dimmed a second time */
+.menu-button:disabled > .label,
+.split-menu-button:disabled > .label,
+.choice-box:disabled > .label,
+.combo-box-base:disabled > .label,
+.combo-box-base:disabled > .text-field,
+.spinner:disabled > .text-field,
+.progress-indicator:disabled > .spinner,
+.virtual-flow > .scroll-bar:disabled,
+.text-area > .scroll-pane > .scroll-bar:disabled,
+.list-cell:filled:selected:disabled,
+.tree-cell:filled:selected:disabled,
+.tree-cell > .tree-disclosure-node:disabled,
+.tree-table-row-cell > .tree-disclosure-node:disabled,
+.table-row-cell:selected:disabled,
+.tree-table-row-cell:selected:disabled,
+.table-cell:selected:disabled,
+.tree-table-cell:selected:disabled,
+.chart .label:disabled {
+    -fx-opacity: 100%;
+}
+
+/*
+ * Content of a control that is dimmed with it and would be dimmed a second time
+ * - The graphic of a labeled control
+ * - The controls in the cells of a list, tree or table
+ * - The labels and buttons outside its cells, e.g. in the placeholder
+ */
+.label:disabled > *,
+.titled-pane:disabled > .title > *,
+.button:disabled > *,
+.toggle-button:disabled > *,
+.hyperlink:disabled > *,
+.check-box:disabled > *,
+.radio-button:disabled > *,
+.list-view:disabled .label,
+.list-view:disabled .button,
+.tree-view:disabled .label,
+.tree-view:disabled .button,
+.table-view:disabled .label,
+.table-view:disabled .button,
+.tree-table-view:disabled .label,
+.tree-table-view:disabled .button,
+.virtual-flow:disabled .label,
+.virtual-flow:disabled .hyperlink,
+.virtual-flow:disabled .button,
+.virtual-flow:disabled .toggle-button,
+.virtual-flow:disabled .check-box,
+.virtual-flow:disabled .radio-button,
+.virtual-flow:disabled .menu-button,
+.virtual-flow:disabled .split-menu-button,
+.virtual-flow:disabled .text-input,
+.virtual-flow:disabled .choice-box,
+.virtual-flow:disabled .combo-box-base,
+.virtual-flow:disabled .spinner,
+.virtual-flow:disabled .slider,
+.virtual-flow:disabled .progress-bar,
+.virtual-flow:disabled .progress-indicator,
+.virtual-flow:disabled .scroll-bar,
+.virtual-flow:disabled .tool-bar-overflow-button,
+.virtual-flow:disabled .chart,
+.virtual-flow:disabled .list-view,
+.virtual-flow:disabled .tree-view,
+.virtual-flow:disabled .table-view,
+.virtual-flow:disabled .tree-table-view,
+.virtual-flow:disabled .titled-pane > .title,
+.virtual-flow:disabled .tab-pane > .tab-header-area > .headers-region > .tab,
+.virtual-flow:disabled .tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button {
+    -fx-opacity: 100%;
+}
