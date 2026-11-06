@@ -1,0 +1,18 @@
+/* Whole pixel rows with a whole font size, as a fractional row cuts off the outline of a selected cell */
+.list-view,
+.tree-view,
+.table-view,
+.tree-table-view {
+    -fx-fixed-cell-size: 2em;
+}
+
+/* Their cells have controls */
+.list-view.wide-view-sample,
+.tree-view.wide-view-sample {
+    -fx-fixed-cell-size: 4em;
+}
+
+/* The width of the cells */
+.list-view:horizontal {
+    -fx-fixed-cell-size: 4em;
+}

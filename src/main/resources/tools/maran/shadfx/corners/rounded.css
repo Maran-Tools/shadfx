@@ -1,0 +1,307 @@
+/* Controls and popups */
+.button,
+.toggle-button,
+.menu-button,
+.text-input,
+.combo-box,
+.choice-box,
+.color-picker,
+.date-picker,
+.spinner,
+.context-menu,
+.combo-box-popup > .list-view,
+.color-palette,
+.date-picker-popup,
+.tooltip,
+.hyperlink,
+.dialog-pane > .button-bar > .container > .details-button,
+.titled-pane > .title,
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button,
+.tool-bar-overflow-button {
+    -fx-background-radius: 0.666667em;
+    -fx-border-radius: 0.666667em;
+}
+
+/* Popup items */
+.context-menu .menu-item,
+.context-menu > .scroll-arrow,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-radius: 0.5em, 0.416667em;
+}
+
+/* Focus ring */
+.button:focus-visible,
+.toggle-button:focus-visible,
+.menu-button:focus-visible,
+.text-input:focused,
+.combo-box:focus-visible,
+.combo-box:editable:focused,
+.choice-box:focus-visible,
+.color-picker:focus-visible,
+.date-picker:focus-visible,
+.date-picker:editable:focused,
+.spinner:contains-focus,
+.hyperlink:focus-visible,
+.dialog-pane > .button-bar > .container > .details-button:focus-visible,
+.titled-pane:focus-visible > .title {
+    -fx-border-radius: 0.666667em, 0.916667em;
+}
+
+.dialog-pane > .text-area.expandable-content > .scroll-pane {
+    -fx-background-radius: 0.666667em;
+    -fx-border-radius: 0.666667em;
+}
+
+.dialog-pane > .text-area.expandable-content:focused > .scroll-pane {
+    -fx-border-radius: 0.666667em, 0.916667em;
+}
+
+/* Opaque for LCD text, so rounded inside the border to keep its corners */
+.text-area > .scroll-pane > .viewport {
+    -fx-background-radius: 0.583333em;
+}
+
+/* In a cell, square like the ring of a focused cell */
+.table-cell > .text-input,
+.tree-table-cell > .text-input,
+.list-cell > .text-input,
+.tree-cell > .text-input,
+.table-cell > .combo-box,
+.tree-table-cell > .combo-box,
+.list-cell > .combo-box,
+.tree-cell > .combo-box,
+.table-cell > .choice-box,
+.tree-table-cell > .choice-box,
+.list-cell > .choice-box,
+.tree-cell > .choice-box,
+.table-cell > .text-area > .scroll-pane > .viewport,
+.tree-table-cell > .text-area > .scroll-pane > .viewport,
+.list-cell > .text-area > .scroll-pane > .viewport,
+.tree-cell > .text-area > .scroll-pane > .viewport,
+.split-pane > * > .text-area,
+.split-pane > * > .text-area > .scroll-pane > .viewport,
+.titled-pane > .content > .text-area,
+.titled-pane > .content > .text-area > .scroll-pane > .viewport {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+/* Menu button */
+.split-menu-button:focus-visible,
+.tool-bar-overflow-button:focus-visible {
+    -fx-border-radius: 0.916667em;
+}
+
+.split-menu-button > .label {
+    -fx-background-radius: 0.666667em 0 0 0.666667em;
+    -fx-border-radius: 0.666667em 0 0 0.666667em;
+}
+
+.split-menu-button > .arrow-button {
+    -fx-background-radius: 0 0.666667em 0.666667em 0;
+    -fx-border-radius: 0 0.666667em 0.666667em 0;
+}
+
+.color-picker.split-button > .color-picker-label {
+    -fx-background-radius: 0.583333em 0 0 0.583333em;
+}
+
+.color-picker.split-button > .arrow-button {
+    -fx-background-radius: 0 0.583333em 0.583333em 0;
+}
+
+/* Menu bar */
+.menu-bar > .container > .menu-button {
+    -fx-background-radius: 0;
+}
+
+/* Titled pane, square toward its content */
+.titled-pane:expanded > .title {
+    -fx-background-radius: 0.666667em 0.666667em 0 0;
+    -fx-border-radius: 0.666667em 0.666667em 0 0;
+}
+
+.titled-pane:expanded:focus-visible > .title {
+    -fx-border-radius: 0.666667em 0.666667em 0 0, 0.916667em 0.916667em 0 0;
+}
+
+/* Accordion, the titles are joined */
+.accordion > .titled-pane > .title {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.accordion > .titled-pane:first-child > .title {
+    -fx-background-radius: 0.666667em 0.666667em 0 0;
+    -fx-border-radius: 0.666667em 0.666667em 0 0;
+}
+
+.accordion > .titled-pane:first-child:focus-visible > .title {
+    -fx-border-radius: 0.666667em 0.666667em 0 0, 0.916667em 0.916667em 0 0;
+}
+
+.accordion > .titled-pane:last-child:collapsed > .title {
+    -fx-background-radius: 0 0 0.666667em 0.666667em;
+    -fx-border-radius: 0 0 0.666667em 0.666667em;
+}
+
+.accordion > .titled-pane:last-child:collapsed:focus-visible > .title {
+    -fx-border-radius: 0 0 0.666667em 0.666667em, 0 0 0.916667em 0.916667em;
+}
+
+.accordion > .titled-pane:only-child:collapsed > .title {
+    -fx-background-radius: 0.666667em;
+    -fx-border-radius: 0.666667em;
+}
+
+.accordion > .titled-pane:only-child:collapsed:focus-visible > .title {
+    -fx-border-radius: 0.666667em, 0.916667em;
+}
+
+/* Combo box and date picker */
+.date-picker > .text-field,
+.combo-box > .text-field {
+    -fx-background-radius: 0.583333em 0 0 0.583333em;
+}
+
+.date-picker > .arrow-button,
+.combo-box:editable > .arrow-button {
+    -fx-background-radius: 0 0.583333em 0.583333em 0;
+}
+
+/* Check box */
+.check-box > .box {
+    -fx-background-radius: 0.333333em;
+    -fx-border-radius: 0.333333em;
+}
+
+.check-box:selected > .box,
+.check-box:indeterminate > .box {
+    -fx-background-radius: 0.25em;
+}
+
+.check-box:focus-visible > .box {
+    -fx-border-radius: 0.333333em, 0.583333em;
+}
+
+/* Spinner */
+.spinner > .text-field {
+    -fx-background-radius: 0.583333em 0 0 0.583333em;
+}
+
+.spinner > .increment-arrow-button {
+    -fx-background-radius: 0 0.583333em 0 0;
+}
+
+.spinner > .decrement-arrow-button {
+    -fx-background-radius: 0 0 0.583333em 0;
+}
+
+/* The other positions of the arrows */
+.spinner.arrows-on-left-vertical > .text-field,
+.spinner.arrows-on-left-horizontal > .text-field,
+.spinner.arrows-on-right-horizontal > .increment-arrow-button,
+.spinner.split-arrows-horizontal > .increment-arrow-button {
+    -fx-background-radius: 0 0.583333em 0.583333em 0;
+}
+
+.spinner.arrows-on-left-horizontal > .decrement-arrow-button,
+.spinner.split-arrows-horizontal > .decrement-arrow-button {
+    -fx-background-radius: 0.583333em 0 0 0.583333em;
+}
+
+.spinner.split-arrows-vertical > .text-field,
+.spinner.split-arrows-horizontal > .text-field,
+.spinner.arrows-on-right-horizontal > .decrement-arrow-button,
+.spinner.arrows-on-left-horizontal > .increment-arrow-button {
+    -fx-background-radius: 0;
+}
+
+.spinner.arrows-on-left-vertical > .increment-arrow-button {
+    -fx-background-radius: 0.583333em 0 0 0;
+}
+
+.spinner.arrows-on-left-vertical > .decrement-arrow-button {
+    -fx-background-radius: 0 0 0 0.583333em;
+}
+
+.spinner.split-arrows-vertical > .increment-arrow-button {
+    -fx-background-radius: 0.583333em 0.583333em 0 0;
+}
+
+.spinner.split-arrows-vertical > .decrement-arrow-button {
+    -fx-background-radius: 0 0 0.583333em 0.583333em;
+}
+
+/* Joined buttons with the style classes of Modena, as in the custom color dialog */
+.button.left-pill,
+.toggle-button.left-pill {
+    -fx-background-radius: 0.666667em 0 0 0.666667em;
+    -fx-border-radius: 0.666667em 0 0 0.666667em;
+}
+
+.button.center-pill,
+.toggle-button.center-pill {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.button.right-pill,
+.toggle-button.right-pill {
+    -fx-background-radius: 0 0.666667em 0.666667em 0;
+    -fx-border-radius: 0 0.666667em 0.666667em 0;
+}
+
+.button.left-pill:focus-visible,
+.toggle-button.left-pill:focus-visible {
+    -fx-border-radius: 0.666667em 0 0 0.666667em, 0.916667em 0 0 0.916667em;
+}
+
+.button.right-pill:focus-visible,
+.toggle-button.right-pill:focus-visible {
+    -fx-border-radius: 0 0.666667em 0.666667em 0, 0 0.916667em 0.916667em 0;
+}
+
+/* Scroll bar */
+.scroll-bar .thumb {
+    -fx-background-radius: 1em;
+}
+
+/* Chart legend */
+.chart-legend-item-symbol.chart-line-symbol,
+.chart-legend-item-symbol.chart-area-symbol,
+.chart-legend-item-symbol.chart-bar,
+.chart-legend-item-symbol.chart-bubble,
+.chart-legend-item-symbol.chart-pie {
+    -fx-background-radius: 0.166667em;
+}
+
+/* Progress bar */
+.progress-bar > .track,
+.progress-bar > .bar {
+    -fx-background-radius: 1em;
+}
+
+/* Tab pane */
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0.666667em;
+}
+
+.tab-pane.floating > .tab-header-area {
+    -fx-background-radius: 0.666667em;
+}
+
+.tab-pane.floating > .tab-header-area > .headers-region > .tab {
+    -fx-background-radius: 0.5em, 0.416667em;
+}
+
+/* Pagination */
+.pagination:focus-visible > .pagination-control > .control-box > .number-button:selected {
+    -fx-border-radius: 0.666667em, 0.916667em;
+}
+
+/* Custom color dialog, the frame of the controls and its 0.166667em inset fill */
+.custom-color-dialog .controls-pane .customcolor-controls-background {
+    -fx-background-radius: 0.666667em, 0.5em;
+}

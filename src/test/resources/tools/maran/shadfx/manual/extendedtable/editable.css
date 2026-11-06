@@ -1,0 +1,12 @@
+/* Tints editable cells in Tailwind blue-500 */
+.table-row-cell > .table-cell:editable,
+.tree-table-row-cell > .tree-table-cell:editable {
+    -fx-background-color: #2b7fff1f;
+    -fx-background-insets: 0 0 1px 0;
+}
+
+.table-row-cell > .table-cell:editable:selected,
+.tree-table-row-cell > .tree-table-cell:editable:selected {
+    -fx-background-color: -input, -muted, #2b7fff1f;
+    -fx-background-insets: 0, 1px, 1px;
+}

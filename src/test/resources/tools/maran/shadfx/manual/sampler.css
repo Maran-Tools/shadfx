@@ -1,0 +1,144 @@
+/* Layout of the sampler, independent of the style classes and the spacing it samples */
+.sampler-page {
+    -fx-padding: 1em;
+    -fx-spacing: 1em;
+}
+
+.columns {
+    -fx-spacing: 2em;
+}
+
+.column {
+    -fx-spacing: 1em;
+}
+
+.block {
+    -fx-spacing: 0.5em;
+}
+
+.section {
+    -fx-hgap: 0.75em;
+    -fx-vgap: 0.75em;
+}
+
+.heading {
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+}
+
+.option {
+    -fx-spacing: 0.5em;
+    -fx-alignment: center-left;
+}
+
+.form {
+    -fx-hgap: 1em;
+    -fx-vgap: 0.5em;
+    -fx-spacing: 0.5em;
+    -fx-padding: 0.5em;
+}
+
+/* Tailwind red-600 with white text, readable in both schemes and with Modena */
+.wcag-warning {
+    -fx-background-color: #e7000b;
+    -fx-text-fill: white;
+    -fx-padding: 0.5em;
+}
+
+/* Translucent, so the padding and gaps show in both schemes */
+.sample {
+    -fx-background-color: #80808033;
+}
+
+.sample > .label {
+    -fx-background-color: #80808080;
+    -fx-padding: 4px 8px;
+}
+
+/* Tailwind blue-500, unlike any theme color, shows where the content of a container begins and ends */
+.content-sample {
+    -fx-background-color: #2b7fff40;
+    -fx-pref-width: 12em;
+    -fx-pref-height: 6em;
+}
+
+/* Sizes of the samples in em, so they follow the font size */
+.large-content-sample {
+    -fx-pref-width: 30em;
+    -fx-pref-height: 30em;
+}
+
+.container-sample {
+    -fx-pref-width: 15em;
+    -fx-pref-height: 8em;
+}
+
+.accordion-sample {
+    -fx-pref-width: 15em;
+}
+
+.tab-pane-sample {
+    -fx-pref-width: 28em;
+    -fx-pref-height: 12em;
+}
+
+/* Smaller than its items, so the overflow button shows */
+.overflow-sample {
+    -fx-pref-width: 9em;
+}
+
+.separator-sample {
+    -fx-pref-width: 8em;
+    -fx-pref-height: 8em;
+}
+
+.chart-sample {
+    -fx-pref-width: 23em;
+    -fx-pref-height: 23em;
+}
+
+.example-card {
+    -fx-pref-width: 21em;
+}
+
+.split-sample {
+    -fx-pref-height: 24em;
+}
+
+.view-sample {
+    -fx-pref-width: 12em;
+    -fx-pref-height: 14em;
+}
+
+.wide-view-sample {
+    -fx-pref-width: 28em;
+    -fx-pref-height: 14em;
+}
+
+.row-controls > .progress-indicator {
+    -fx-pref-width: 1.5em;
+    -fx-pref-height: 1.5em;
+}
+
+/* No fixed cell size, as JavaFX keeps the one of a removed stylesheet */
+.list-view,
+.tree-view,
+.table-view,
+.tree-table-view {
+    -fx-fixed-cell-size: -1;
+}
+
+/* As wide as its columns */
+.table-sample {
+    -fx-pref-height: 14em;
+}
+
+/* After the sizes of the views, which they override */
+.horizontal-view-sample {
+    -fx-pref-width: 25em;
+    -fx-pref-height: 6em;
+}
+
+.tall-sample {
+    -fx-pref-height: 22em;
+}

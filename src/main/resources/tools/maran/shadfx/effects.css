@@ -1,0 +1,7 @@
+/* Shadows of the popups: shadow-md of Tailwind */
+.context-menu,
+.combo-box-popup > .list-view,
+.color-palette,
+.date-picker-popup {
+    -fx-effect: dropshadow(gaussian, #0000001a, 6, 0, 0, 4);
+}
