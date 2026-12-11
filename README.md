@@ -3,9 +3,10 @@
 `ShadFX` is a shadcn/ui inspired theme for all JavaFX controls: light and dark colors that follow the color scheme,
 derived from your own primary color, rounded or sharp corners, a visible focus ring and a few utility style classes.
 
-| Light                                                                              | Dark                                                                             |
-|------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
-| ![Examples light](https://github.com/Maran-Tools/shadfx/blob/demo/docs/light.webp) | ![Examples dark](https://github.com/Maran-Tools/shadfx/blob/demo/docs/dark.webp) |
+| Light                                                                                   | Dark                                                                                  |
+|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| ![Examples light](https://github.com/Maran-Tools/shadfx/blob/demo/docs/light.webp)      | ![Examples dark](https://github.com/Maran-Tools/shadfx/blob/demo/docs/dark.webp)      |
+| ![Colors light](https://github.com/Maran-Tools/shadfx/blob/demo/docs/colors-light.webp) | ![Colors dark](https://github.com/Maran-Tools/shadfx/blob/demo/docs/colors-dark.webp) |
 
 <details>
 <summary>Themes</summary>
